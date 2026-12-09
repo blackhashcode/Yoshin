@@ -1,0 +1,48 @@
+# backend/ — Spring Boot API
+
+## Stack
+- Java 21, Spring Boot (latest stable), Gradle (Kotlin DSL)
+- Spring Web, Spring Security (JWT, stateless), Spring Data JPA (Hibernate), Bean Validation
+- PostgreSQL 16 (local via `docker-compose.yml`), Flyway migrations
+- springdoc-openapi → Swagger UI at `/swagger-ui.html`, spec at `/v3/api-docs`
+- Testing: JUnit 5, Mockito, Spring Boot Test + MockMvc, Testcontainers (PostgreSQL)
+- No Prisma (it is a Node.js ORM). JPA + Flyway is the Java equivalent.
+
+## Package structure (modular monolith)
+```
+com.yoshin
+├── auth/        # login, JWT, roles
+├── patient/     # patient profile, medications, contacts
+├── checkin/     # daily check-ins
+├── exercise/    # exercise plans & sessions
+├── alert/       # rule engine, alerts, alert settings
+├── clinician/   # notes, follow-up tasks
+├── sync/        # offline sync push/pull for mobile
+└── common/      # errors, pagination, auditing, config
+```
+Inside each module: `api/` (controllers, DTOs), `domain/` (entities), `service/`, `repository/`.
+
+## Rules
+- Entities never leave the service layer; controllers use DTOs (Java records).
+- All IDs are UUIDs. Mobile generates IDs for offline-created records; endpoints are idempotent.
+- Every table has `created_at`, `updated_at`; synced tables also have `deleted_at` (soft delete).
+- Schema changes only through new Flyway files: `V<n>__<description>.sql`. Never edit an applied one.
+- Consistent error format (RFC 9457 problem details) via a global `@ControllerAdvice`.
+- Every list endpoint is paginated (`page`, `size`, `sort`).
+- Authorization: clinicians access only their assigned patients; patients only themselves;
+  family members only alerts of their linked patient. Test these rules.
+- Alert rule thresholds are read from the `alert_setting` table, never hard-coded.
+- Seed sample data with a `local` profile only (`R__seed_sample_data.sql` or a CommandLineRunner).
+- Annotate every controller with OpenAPI annotations (summary, responses, examples).
+
+## Testing
+- Unit tests for services and the rule engine (every rule: triggers / does not trigger).
+- MockMvc tests for controllers, including 401/403 cases.
+- Testcontainers integration tests for repositories and the sync endpoints.
+- `./gradlew test` must pass before a PR.
+
+## Run
+```
+docker compose up -d          # from repo root
+./gradlew bootRun --args='--spring.profiles.active=local'
+```

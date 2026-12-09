@@ -1,0 +1,17 @@
+# Copy to application-local.yml (gitignored) and adjust. Local development only.
+# Run with: ./gradlew bootRun --args='--spring.profiles.active=local'
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/yoshin
+    username: yoshin
+    password: yoshin_local_only   # must match POSTGRES_PASSWORD used by docker-compose
+
+yoshin:
+  security:
+    jwt:
+      secret: change_me_to_a_long_random_string_of_at_least_32_bytes
+
+logging:
+  level:
+    com.yoshin: DEBUG
+    org.hibernate.SQL: DEBUG
