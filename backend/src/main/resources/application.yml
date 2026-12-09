@@ -37,8 +37,20 @@ yoshin:
     jwt:
       # Required in every environment; set via the JWT_SECRET env var (see .env.example).
       secret: ${JWT_SECRET:}
+      issuer: yoshin
       access-token-ttl: PT15M
       refresh-token-ttl: P30D
+    login:
+      # lock a phone/email after this many failures within the window (in-memory, per instance)
+      max-failures: 5
+      window: PT15M
+  alerts:
+    # an unlogged dose counts as missed this long after its scheduled time
+    dose-grace: PT2H
+    scheduler:
+      # periodic run of the missed check-in / missed dose rules
+      enabled: ${ALERT_SCHEDULER_ENABLED:true}
+      cron: "0 */15 * * * *"
   cors:
     allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173}
 
@@ -53,9 +65,21 @@ management:
         enabled: true
 
 springdoc:
+  # JSON everywhere instead of */*, so generated clients (web gen:api) get typed bodies
+  default-produces-media-type: application/json
   api-docs:
     path: /v3/api-docs
   swagger-ui:
     path: /swagger-ui.html
     operations-sorter: alpha
     tags-sorter: alpha
+
+---
+# Local development: also run the sample-data seed (db/seed/R__seed_sample_data.sql).
+# Sample data only - never real patient data.
+spring:
+  config:
+    activate:
+      on-profile: local
+  flyway:
+    locations: classpath:db/migration,classpath:db/seed

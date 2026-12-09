@@ -16,5 +16,12 @@ cd backend
 ./gradlew bootRun --args='--spring.profiles.active=local'
 ```
 
+**Port 5432 already taken?** (e.g. a PostgreSQL installed directly on Windows, or another
+project's container) Add `POSTGRES_PORT=<free port>` (e.g. `5434`) to `.env`, run
+`docker compose up -d` again, and use the same port in the `url` of `application-local.yml`.
+
+Sample logins for the `local` profile are listed at the top of
+`backend/src/main/resources/db/seed/R__seed_sample_data.sql`.
+
 - Health: http://localhost:8080/actuator/health
 - Swagger UI: http://localhost:8080/swagger-ui.html

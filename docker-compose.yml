@@ -7,7 +7,8 @@ services:
       POSTGRES_USER: ${POSTGRES_USER:-yoshin}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-yoshin_local_only}
     ports:
-      - "5432:5432"
+      # Host port; set POSTGRES_PORT in .env (e.g. 5433) if a native PostgreSQL already uses 5432.
+      - "${POSTGRES_PORT:-5432}:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:

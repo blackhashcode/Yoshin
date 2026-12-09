@@ -1,0 +1,11 @@
+# Keep the build context small and never copy local secrets or config into an image
+build/
+.gradle/
+*.log
+*.iml
+.idea/
+.vscode/
+.env
+.env.*
+src/main/resources/application-local.yml
+src/main/resources/application-*-local.yml

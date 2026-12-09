@@ -27,7 +27,8 @@ they register), `name`, `phone`, `relationship`, `receives_alerts` (bool).
 ## Medication
 **medication** [sync] — `patient_id`, `name`, `dose`, `instructions`, `active`.
 
-**medication_schedule** [sync] — `medication_id`, `time_of_day` (local time), `days_of_week`.
+**medication_schedule** [sync] — `medication_id`, `time_of_day` (local time in `patient.timezone`),
+`days_of_week` (smallint bitmask: bit 0 = Monday … bit 6 = Sunday; 127 = every day).
 
 **medication_log** [sync] — `patient_id`, `medication_schedule_id`, `scheduled_for` (timestamptz),
 `taken` (bool), `logged_at`. Created on device; unique (`medication_schedule_id`, `scheduled_for`).
@@ -71,6 +72,27 @@ Index: (`patient_id`, `status`), (`severity`, `created_at`).
 
 **alert_recipient** — `alert_id`, `user_id`, `channel` (IN_APP | PUSH | SMS),
 `delivered_at`, `read_at`.
+
+### Alert rules
+The rule engine (`alert` module) runs on each check-in, on each logged dose, and every 15 minutes.
+A threshold that is not configured switches its rule off (there are no built-in fallbacks).
+
+| type | severity | message_key | When | Repeats while an alert is OPEN/ACKNOWLEDGED? |
+|---|---|---|---|---|
+| EMERGENCY_ANSWER | HIGH | `alert.emergencyAnswer` | check-in has `emergency_flag` | yes, every check-in |
+| VITAL_OUT_OF_RANGE | WATCH | `alert.vitalOutOfRange` | heart rate or systolic outside min/max (limits are inside the range) | yes, every check-in |
+| WORSENING_TREND | WATCH | `alert.worseningTrend` | pain, breathlessness or fatigue strictly worse each day for `worseningDays` days in a row (needs `worseningDays` + 1 daily check-ins; the latest check-in of each local day counts; a missing day breaks the streak) | no |
+| MISSED_CHECKIN | WATCH | `alert.missedCheckin` | no check-in for `missedCheckinHours` (measured from registration if the patient never checked in) | no |
+| MISSED_MEDICATION | WATCH | `alert.missedMedication` | the latest `missedDosesInRow` due doses, across all medications, were missed. A dose with no log counts as missed 2 h after its time (`yoshin.alerts.dose-grace`) | no |
+
+`details` (jsonb) per type: EMERGENCY_ANSWER `{chestPain, breathlessness, pain}`;
+VITAL_OUT_OF_RANGE `{violations: [{vital, value, direction: ABOVE|BELOW, limit}]}`;
+WORSENING_TREND `{days, symptoms: [...], from, to}`; MISSED_CHECKIN `{lastCheckInAt, hoursSince,
+thresholdHours}`; MISSED_MEDICATION `{missedInRow, threshold, lastMissedAt}`. Clients build the
+translated message from `message_key` + `details`.
+
+Recipients (one IN_APP row each): the patient, the assigned clinician, and family contacts with a
+linked account and `receives_alerts`.
 
 ## Clinician work
 **clinical_note** — `patient_id`, `clinician_id`, `body`.

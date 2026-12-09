@@ -24,6 +24,9 @@ Inside each module: `api/` (controllers, DTOs), `domain/` (entities), `service/`
 
 ## Rules
 - Entities never leave the service layer; controllers use DTOs (Java records).
+- Entities reference other tables by UUID column (`patientId`), not `@ManyToOne`. This keeps
+  modules decoupled, avoids lazy-loading/N+1 surprises and matches the IDs mobile sync sends.
+  Join in JPQL when needed (`join Patient p on p.id = a.patientId`).
 - All IDs are UUIDs. Mobile generates IDs for offline-created records; endpoints are idempotent.
 - Every table has `created_at`, `updated_at`; synced tables also have `deleted_at` (soft delete).
 - Schema changes only through new Flyway files: `V<n>__<description>.sql`. Never edit an applied one.
@@ -31,9 +34,39 @@ Inside each module: `api/` (controllers, DTOs), `domain/` (entities), `service/`
 - Every list endpoint is paginated (`page`, `size`, `sort`).
 - Authorization: clinicians access only their assigned patients; patients only themselves;
   family members only alerts of their linked patient. Test these rules.
+  - Role per URL area is in `common/config/SecurityConfig` (mirror the "Who" column of the contract).
+  - Ownership: every patient-scoped service method calls `PatientAccessPolicy`
+    (`requireClinicalAccess` / `requireAlertAccess` / `alertPatientIds`). Never trust an ID from the
+    request without it.
+  - Controllers get the caller with `@AuthenticationPrincipal CurrentUser user` (`auth/security`).
+  - API tests use `@ApiIntegrationTest` and `TestAccounts` (`src/test/.../support`) to create users
+    of each role and mint tokens.
+- Login lockout (`LoginAttemptLimiter`) is in memory: fine for one instance, move it to the DB or
+  Redis before scaling out.
 - Alert rule thresholds are read from the `alert_setting` table, never hard-coded.
-- Seed sample data with a `local` profile only (`R__seed_sample_data.sql` or a CommandLineRunner).
+  - Rule engine: `alert/service/AlertEngine` runs every `AlertRule` bean for a `RuleTrigger`
+    (CHECK_IN, MEDICATION_LOG, SCHEDULED), stores the alerts and recipients, then recalculates the
+    risk level (`RiskLevelService`).
+  - To add a rule: one `@Component` class in `alert/service/rules` implementing `AlertRule`. Keep it
+    pure (read only the `RuleContext`), return empty when a threshold is missing, and add a unit test
+    with "triggers" and "does not trigger" cases (`RuleFixtures` builds contexts). If it needs new
+    data, load it in `RuleContextFactory`. Document it in docs/data-model.md ("Alert rules").
+  - The periodic job (`MissedActivityJob`, every 15 min) runs on every instance; add a lock
+    (e.g. ShedLock) before running more than one.
+- Offline sync: `/sync/push` stores each item through the same service as the single-record endpoint
+  (`CheckInService`, `MedicationLogService`, `ExerciseSessionService`), one transaction per item, so
+  rules and idempotency behave the same online and offline. New synced record types follow that
+  pattern; `/sync/pull` must return soft-deleted rows when `since` is given.
+- Lists that sort on computed values (e.g. the patient list) map `sort` keys through a whitelist;
+  never concatenate client input into JPQL.
+- Accounts a clinician creates get a random PIN from `InitialPinGenerator`, returned once and stored
+  only as a BCrypt hash.
+- Seed sample data with a `local` profile only: `db/seed/R__seed_sample_data.sql` (Flyway adds
+  `db/seed` only under the `local` profile). Sample logins are listed at the top of that file.
 - Annotate every controller with OpenAPI annotations (summary, responses, examples).
+  `@ApiResponse(content = @Content(examples = ...))` would normally drop the response schema;
+  `common/config/ResponseSchemaCustomizer` puts it back from the return type, and a test fails if
+  any success response has no schema (the web app generates its types from the spec).
 
 ## Testing
 - Unit tests for services and the rule engine (every rule: triggers / does not trigger).

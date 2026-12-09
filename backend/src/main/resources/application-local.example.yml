@@ -2,6 +2,7 @@
 # Run with: ./gradlew bootRun --args='--spring.profiles.active=local'
 spring:
   datasource:
+    # Use the same port as POSTGRES_PORT in .env (default 5432).
     url: jdbc:postgresql://localhost:5432/yoshin
     username: yoshin
     password: yoshin_local_only   # must match POSTGRES_PASSWORD used by docker-compose

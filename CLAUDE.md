@@ -34,7 +34,7 @@ yoshin/
 ├── backend/
 ├── mobile/
 ├── web-dashboard/
-└── .github/workflows/         # CI (see docs/prompts.md, prompt 6)
+└── .github/workflows/         # CI (see docs/ci-cd.md)
 ```
 
 ## Build order
