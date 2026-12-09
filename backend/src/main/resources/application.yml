@@ -65,6 +65,8 @@ management:
         enabled: true
 
 springdoc:
+  # JSON everywhere instead of */*, so generated clients (web gen:api) get typed bodies
+  default-produces-media-type: application/json
   api-docs:
     path: /v3/api-docs
   swagger-ui:

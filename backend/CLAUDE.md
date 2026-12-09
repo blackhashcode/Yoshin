@@ -64,6 +64,9 @@ Inside each module: `api/` (controllers, DTOs), `domain/` (entities), `service/`
 - Seed sample data with a `local` profile only: `db/seed/R__seed_sample_data.sql` (Flyway adds
   `db/seed` only under the `local` profile). Sample logins are listed at the top of that file.
 - Annotate every controller with OpenAPI annotations (summary, responses, examples).
+  `@ApiResponse(content = @Content(examples = ...))` would normally drop the response schema;
+  `common/config/ResponseSchemaCustomizer` puts it back from the return type, and a test fails if
+  any success response has no schema (the web app generates its types from the spec).
 
 ## Testing
 - Unit tests for services and the rule engine (every rule: triggers / does not trigger).
