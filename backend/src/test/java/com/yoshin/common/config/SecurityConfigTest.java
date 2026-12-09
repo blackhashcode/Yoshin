@@ -5,6 +5,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import com.yoshin.auth.security.JwtConfig;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
@@ -18,8 +19,10 @@ import org.springframework.web.bind.annotation.RestController;
 
 /** Security rules without a database: public paths, 401 problem details, CORS. */
 @WebMvcTest(controllers = SecurityConfigTest.ProbeController.class)
-@Import({SecurityConfig.class, SecurityConfigTest.ProbeController.class})
-@TestPropertySource(properties = "yoshin.cors.allowed-origins=http://localhost:5173")
+@Import({SecurityConfig.class, JwtConfig.class, SecurityConfigTest.ProbeController.class})
+@TestPropertySource(properties = {
+        "yoshin.cors.allowed-origins=http://localhost:5173",
+        "yoshin.security.jwt.secret=test-secret-test-secret-test-secret-0123"})
 class SecurityConfigTest {
 
     @RestController

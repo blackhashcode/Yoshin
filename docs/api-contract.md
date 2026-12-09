@@ -9,10 +9,25 @@ The live, authoritative spec is Swagger UI: `http://localhost:8080/swagger-ui.ht
 ## Auth
 | Method | Path | Who | Purpose |
 |---|---|---|---|
-| POST | `/auth/patient/login` | public | `{ phone, pin }` → `{ accessToken, refreshToken, user }`. Used by PATIENT and FAMILY accounts; the role in `user` decides access |
-| POST | `/auth/staff/login` | public | `{ email, password }` → tokens |
-| POST | `/auth/refresh` | public | `{ refreshToken }` → new tokens (refresh token is rotated; the old one is revoked) |
-| GET | `/me` | any | current user + role + linked patient (if any) |
+| POST | `/auth/patient/login` | public | `{ phone, pin }` → tokens. Used by PATIENT and FAMILY accounts; the role in `user` decides access. Phone in E.164 (`+8801700000001`), PIN 4–6 digits |
+| POST | `/auth/staff/login` | public | `{ email, password }` → tokens. CLINICIAN and ADMIN accounts; email is case-insensitive |
+| POST | `/auth/refresh` | public | `{ refreshToken }` → new tokens. Refresh tokens are single-use; reusing an old one revokes all of that user's sessions |
+| GET | `/me` | any | the `user` object below |
+
+Tokens response: `{ accessToken, refreshToken, tokenType: "Bearer", expiresIn, user }`.
+Access tokens are JWTs valid for 15 minutes (`expiresIn` in seconds); refresh tokens last 30 days.
+
+`user` / `GET /me`: `{ id, role, displayName, preferredLanguage, phone, email, patientId, clinicianId,
+linkedPatientIds }`. `patientId` is set for PATIENT, `clinicianId` for CLINICIAN, `linkedPatientIds`
+for FAMILY (patients whose alerts they receive); the others are `null` / `[]`.
+
+Login errors are a generic `401 Invalid credentials` (never says whether the phone/email exists).
+After 5 failed attempts for the same phone or email within 15 minutes: `429` with `Retry-After`.
+
+**Access rules** (enforced on the server): CLINICIAN → only assigned patients; PATIENT → only
+themselves; FAMILY → only alerts of linked patients set to receive alerts; ADMIN → accounts and
+assignments only, no clinical data. Wrong role for an endpoint → `403`; another clinician's or
+patient's record → `403`; unknown or deleted patient → `404`.
 
 ## Patient app
 | Method | Path | Who | Purpose |

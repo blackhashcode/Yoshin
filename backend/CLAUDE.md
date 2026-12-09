@@ -34,6 +34,15 @@ Inside each module: `api/` (controllers, DTOs), `domain/` (entities), `service/`
 - Every list endpoint is paginated (`page`, `size`, `sort`).
 - Authorization: clinicians access only their assigned patients; patients only themselves;
   family members only alerts of their linked patient. Test these rules.
+  - Role per URL area is in `common/config/SecurityConfig` (mirror the "Who" column of the contract).
+  - Ownership: every patient-scoped service method calls `PatientAccessPolicy`
+    (`requireClinicalAccess` / `requireAlertAccess` / `alertPatientIds`). Never trust an ID from the
+    request without it.
+  - Controllers get the caller with `@AuthenticationPrincipal CurrentUser user` (`auth/security`).
+  - API tests use `@ApiIntegrationTest` and `TestAccounts` (`src/test/.../support`) to create users
+    of each role and mint tokens.
+- Login lockout (`LoginAttemptLimiter`) is in memory: fine for one instance, move it to the DB or
+  Redis before scaling out.
 - Alert rule thresholds are read from the `alert_setting` table, never hard-coded.
 - Seed sample data with a `local` profile only: `db/seed/R__seed_sample_data.sql` (Flyway adds
   `db/seed` only under the `local` profile). Sample logins are listed at the top of that file.
