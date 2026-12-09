@@ -47,3 +47,8 @@ dependencies {
 tasks.withType<Test> {
 	useJUnitPlatform()
 }
+
+// Only the executable Spring Boot jar is needed (Docker image, CI artifact); skip the plain jar.
+tasks.named<Jar>("jar") {
+	enabled = false
+}
