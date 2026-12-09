@@ -1,0 +1,35 @@
+# Secrets & local config
+.env
+.env.*
+!.env.example
+backend/src/main/resources/application-local.yml
+mobile/local.properties
+.claude/settings.local.json
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.iml
+
+# Java / Gradle
+**/build/
+**/.gradle/
+*.class
+*.log
+
+# Android
+mobile/**/captures/
+mobile/**/.externalNativeBuild/
+mobile/**/.cxx/
+*.apk
+*.aab
+*.keystore
+*.jks
+
+# Node / Vite
+web-dashboard/node_modules/
+web-dashboard/dist/
+web-dashboard/coverage/
+web-dashboard/.vite/
