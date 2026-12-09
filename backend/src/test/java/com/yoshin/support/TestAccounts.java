@@ -1,5 +1,9 @@
 package com.yoshin.support;
 
+import com.yoshin.alert.domain.AlertSetting;
+import com.yoshin.alert.domain.AlertSettingKey;
+import com.yoshin.alert.repository.AlertSettingRepository;
+import java.util.Map;
 import com.yoshin.auth.domain.AppUser;
 import com.yoshin.auth.domain.Role;
 import com.yoshin.auth.repository.AppUserRepository;
@@ -34,10 +38,11 @@ public class TestAccounts {
     private final FamilyContactRepository familyContacts;
     private final PasswordEncoder encoder;
     private final TokenService tokens;
+    private final AlertSettingRepository alertSettings;
 
     public TestAccounts(AppUserRepository users, ClinicRepository clinics, ClinicianRepository clinicians,
                         PatientRepository patients, FamilyContactRepository familyContacts,
-                        PasswordEncoder encoder, TokenService tokens) {
+                        PasswordEncoder encoder, TokenService tokens, AlertSettingRepository alertSettings) {
         this.users = users;
         this.clinics = clinics;
         this.clinicians = clinicians;
@@ -45,6 +50,18 @@ public class TestAccounts {
         this.familyContacts = familyContacts;
         this.encoder = encoder;
         this.tokens = tokens;
+        this.alertSettings = alertSettings;
+    }
+
+    /** A clinic with the placeholder alert thresholds from the seed (36 h, 2 doses, 3 days, 90-160, 50-120). */
+    public Clinic clinicWithAlertDefaults() {
+        Clinic clinic = clinic();
+        Map.of(AlertSettingKey.MISSED_CHECKIN_HOURS, 36, AlertSettingKey.MISSED_DOSES_IN_ROW, 2,
+                        AlertSettingKey.WORSENING_DAYS, 3, AlertSettingKey.SYSTOLIC_MIN, 90,
+                        AlertSettingKey.SYSTOLIC_MAX, 160, AlertSettingKey.HEART_RATE_MIN, 50,
+                        AlertSettingKey.HEART_RATE_MAX, 120)
+                .forEach((key, value) -> alertSettings.save(new AlertSetting(clinic.getId(), null, key, value)));
+        return clinic;
     }
 
     public Clinic clinic() {

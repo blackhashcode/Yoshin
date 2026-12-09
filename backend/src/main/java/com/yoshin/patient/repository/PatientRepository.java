@@ -21,7 +21,7 @@ public interface PatientRepository extends JpaRepository<Patient, UUID> {
     Page<Patient> findByAssignedClinicianIdAndRiskLevelAndDeletedAtIsNull(
             UUID clinicianId, RiskLevel riskLevel, Pageable pageable);
 
-    List<Patient> findByDeletedAtIsNull();
+    Page<Patient> findByDeletedAtIsNull(Pageable pageable);
 
     /** For /sync/pull: includes soft-deleted rows so the device can remove them. */
     Optional<Patient> findByIdAndUpdatedAtAfter(UUID id, Instant since);

@@ -5,6 +5,8 @@ import java.net.URI;
 import java.util.List;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.data.core.PropertyReferenceException;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
@@ -39,6 +41,26 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
     @ExceptionHandler(ConflictException.class)
     ProblemDetail handleConflict(ConflictException ex, HttpServletRequest req) {
         return problem(HttpStatus.CONFLICT, "conflict", "Conflict", ex.getMessage(), req.getRequestURI());
+    }
+
+    /** Two requests inserted the same id or unique key at the same moment. */
+    @ExceptionHandler(DataIntegrityViolationException.class)
+    ProblemDetail handleDataIntegrity(DataIntegrityViolationException ex, HttpServletRequest req) {
+        log.debug("Data integrity violation on {}", req.getRequestURI(), ex);
+        return problem(HttpStatus.CONFLICT, "conflict", "Conflict",
+                "The record conflicts with existing data; retry the request", req.getRequestURI());
+    }
+
+    @ExceptionHandler(BadRequestException.class)
+    ProblemDetail handleBadRequest(BadRequestException ex, HttpServletRequest req) {
+        return problem(HttpStatus.BAD_REQUEST, "bad-request", "Bad request", ex.getMessage(), req.getRequestURI());
+    }
+
+    /** {@code ?sort=unknownField} on a list endpoint. */
+    @ExceptionHandler(PropertyReferenceException.class)
+    ProblemDetail handleBadSort(PropertyReferenceException ex, HttpServletRequest req) {
+        return problem(HttpStatus.BAD_REQUEST, "bad-request", "Bad request",
+                "Cannot sort by '" + ex.getPropertyName() + "'", req.getRequestURI());
     }
 
     @ExceptionHandler(UnauthorizedException.class)

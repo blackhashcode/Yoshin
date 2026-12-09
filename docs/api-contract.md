@@ -33,12 +33,23 @@ patient's record → `403`; unknown or deleted patient → `404`.
 | Method | Path | Who | Purpose |
 |---|---|---|---|
 | GET | `/me/profile` | PATIENT | profile, medications, schedules, exercise plan, contacts |
-| POST | `/me/check-ins` | PATIENT | create check-in (idempotent on client `id`) → returns created check-in + any alerts raised |
-| GET | `/me/check-ins` | PATIENT | own history (paginated) |
-| POST | `/me/medication-logs` | PATIENT | log taken/missed doses (idempotent) |
-| POST | `/me/exercise-sessions` | PATIENT | log exercise session (idempotent) |
-| GET | `/me/alerts` | PATIENT, FAMILY | alerts for self / linked patient |
-| PATCH | `/me/alerts/{id}/read` | PATIENT, FAMILY | mark alert read |
+| POST | `/me/check-ins` | PATIENT | create check-in (idempotent on client `id`) → `{ checkIn, alerts: [...], riskLevel }` |
+| GET | `/me/check-ins` | PATIENT | own history (paginated, newest first) |
+| POST | `/me/medication-logs` | PATIENT | log one dose `{ id, medicationScheduleId, scheduledFor, taken, loggedAt }` → `{ log, riskLevel }` |
+| POST | `/me/exercise-sessions` | PATIENT | log one session `{ id, exerciseId, startedAt, completed, safetyCheckPassed }` |
+| GET | `/me/alerts` | PATIENT, FAMILY | alerts for self / linked patients (paginated, newest first) → items `{ alert, readAt }`; fetching marks them delivered |
+| PATCH | `/me/alerts/{id}/read` | PATIENT, FAMILY | mark alert read → `204` (idempotent; `404` if not in this user's inbox) |
+
+**Idempotent creates** (the three POSTs above): `201` for a new record; `200` with the stored record
+when the same `id` is sent again (a check-in does not re-run the rules, and returns the alerts it
+raised the first time); `409` if the `id` belongs to another patient's record. A dose is also unique
+by (`medicationScheduleId`, `scheduledFor`): the first answer wins. Device timestamps may be in the
+past (offline) but not more than 5 minutes in the future (`400`). Someone else's schedule, or an
+unknown exercise, is `404`.
+
+`alert` object (here and in the clinician endpoints): `{ id, patientId, type, severity, messageKey,
+details, status, sourceCheckInId, createdAt, acknowledgedAt, resolvedAt, resolutionNote }`.
+Types, severities and `details` per type are listed in docs/data-model.md ("Alert rules").
 
 ## Offline sync (mobile)
 | Method | Path | Who | Purpose |

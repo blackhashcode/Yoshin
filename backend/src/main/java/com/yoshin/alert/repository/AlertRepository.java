@@ -18,7 +18,24 @@ public interface AlertRepository extends JpaRepository<Alert, UUID> {
 
     List<Alert> findByPatientIdAndStatusAndDeletedAtIsNull(UUID patientId, AlertStatus status);
 
-    boolean existsByPatientIdAndTypeAndStatusAndDeletedAtIsNull(UUID patientId, AlertType type, AlertStatus status);
+    boolean existsByPatientIdAndTypeAndStatusInAndDeletedAtIsNull(
+            UUID patientId, AlertType type, Collection<AlertStatus> statuses);
+
+    List<Alert> findBySourceCheckInIdAndDeletedAtIsNull(UUID checkInId);
+
+    /** A user's alert inbox: alerts addressed to them for the given patients, with their read time. */
+    @Query(value = """
+            select a, r.readAt from Alert a
+            join AlertRecipient r on r.alertId = a.id
+            where r.userId = :userId and a.patientId in :patientIds and a.deletedAt is null
+            """,
+            countQuery = """
+            select count(a) from Alert a
+            join AlertRecipient r on r.alertId = a.id
+            where r.userId = :userId and a.patientId in :patientIds and a.deletedAt is null
+            """)
+    Page<Object[]> findInbox(@Param("userId") UUID userId, @Param("patientIds") Collection<UUID> patientIds,
+                             Pageable pageable);
 
     Page<Alert> findByPatientIdAndDeletedAtIsNull(UUID patientId, Pageable pageable);
 

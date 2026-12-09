@@ -44,6 +44,15 @@ Inside each module: `api/` (controllers, DTOs), `domain/` (entities), `service/`
 - Login lockout (`LoginAttemptLimiter`) is in memory: fine for one instance, move it to the DB or
   Redis before scaling out.
 - Alert rule thresholds are read from the `alert_setting` table, never hard-coded.
+  - Rule engine: `alert/service/AlertEngine` runs every `AlertRule` bean for a `RuleTrigger`
+    (CHECK_IN, MEDICATION_LOG, SCHEDULED), stores the alerts and recipients, then recalculates the
+    risk level (`RiskLevelService`).
+  - To add a rule: one `@Component` class in `alert/service/rules` implementing `AlertRule`. Keep it
+    pure (read only the `RuleContext`), return empty when a threshold is missing, and add a unit test
+    with "triggers" and "does not trigger" cases (`RuleFixtures` builds contexts). If it needs new
+    data, load it in `RuleContextFactory`. Document it in docs/data-model.md ("Alert rules").
+  - The periodic job (`MissedActivityJob`, every 15 min) runs on every instance; add a lock
+    (e.g. ShedLock) before running more than one.
 - Seed sample data with a `local` profile only: `db/seed/R__seed_sample_data.sql` (Flyway adds
   `db/seed` only under the `local` profile). Sample logins are listed at the top of that file.
 - Annotate every controller with OpenAPI annotations (summary, responses, examples).

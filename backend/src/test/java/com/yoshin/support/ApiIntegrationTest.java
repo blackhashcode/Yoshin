@@ -25,6 +25,9 @@ import org.testcontainers.junit.jupiter.Testcontainers;
 @AutoConfigureMockMvc
 @ActiveProfiles("test-probes")
 @Import({TestcontainersConfiguration.class, TestAccounts.class})
-@TestPropertySource(properties = "yoshin.security.jwt.secret=test-secret-test-secret-test-secret-0123")
+@TestPropertySource(properties = {
+        "yoshin.security.jwt.secret=test-secret-test-secret-test-secret-0123",
+        // tests call ScheduledAlertService directly
+        "yoshin.alerts.scheduler.enabled=false"})
 @Transactional
 public @interface ApiIntegrationTest {}
