@@ -27,7 +27,8 @@ they register), `name`, `phone`, `relationship`, `receives_alerts` (bool).
 ## Medication
 **medication** [sync] — `patient_id`, `name`, `dose`, `instructions`, `active`.
 
-**medication_schedule** [sync] — `medication_id`, `time_of_day` (local time), `days_of_week`.
+**medication_schedule** [sync] — `medication_id`, `time_of_day` (local time in `patient.timezone`),
+`days_of_week` (smallint bitmask: bit 0 = Monday … bit 6 = Sunday; 127 = every day).
 
 **medication_log** [sync] — `patient_id`, `medication_schedule_id`, `scheduled_for` (timestamptz),
 `taken` (bool), `logged_at`. Created on device; unique (`medication_schedule_id`, `scheduled_for`).

@@ -59,3 +59,13 @@ springdoc:
     path: /swagger-ui.html
     operations-sorter: alpha
     tags-sorter: alpha
+
+---
+# Local development: also run the sample-data seed (db/seed/R__seed_sample_data.sql).
+# Sample data only - never real patient data.
+spring:
+  config:
+    activate:
+      on-profile: local
+  flyway:
+    locations: classpath:db/migration,classpath:db/seed

@@ -24,6 +24,9 @@ Inside each module: `api/` (controllers, DTOs), `domain/` (entities), `service/`
 
 ## Rules
 - Entities never leave the service layer; controllers use DTOs (Java records).
+- Entities reference other tables by UUID column (`patientId`), not `@ManyToOne`. This keeps
+  modules decoupled, avoids lazy-loading/N+1 surprises and matches the IDs mobile sync sends.
+  Join in JPQL when needed (`join Patient p on p.id = a.patientId`).
 - All IDs are UUIDs. Mobile generates IDs for offline-created records; endpoints are idempotent.
 - Every table has `created_at`, `updated_at`; synced tables also have `deleted_at` (soft delete).
 - Schema changes only through new Flyway files: `V<n>__<description>.sql`. Never edit an applied one.
@@ -32,7 +35,8 @@ Inside each module: `api/` (controllers, DTOs), `domain/` (entities), `service/`
 - Authorization: clinicians access only their assigned patients; patients only themselves;
   family members only alerts of their linked patient. Test these rules.
 - Alert rule thresholds are read from the `alert_setting` table, never hard-coded.
-- Seed sample data with a `local` profile only (`R__seed_sample_data.sql` or a CommandLineRunner).
+- Seed sample data with a `local` profile only: `db/seed/R__seed_sample_data.sql` (Flyway adds
+  `db/seed` only under the `local` profile). Sample logins are listed at the top of that file.
 - Annotate every controller with OpenAPI annotations (summary, responses, examples).
 
 ## Testing
