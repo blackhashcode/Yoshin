@@ -1,0 +1,171 @@
+{
+  "app": {
+    "name": "Yoshin",
+    "tagline": "在宅心臓リハビリテーション"
+  },
+  "nav": {
+    "patients": "患者",
+    "alerts": "アラート",
+    "tasks": "タスク",
+    "signOut": "サインアウト",
+    "language": "言語",
+    "main": "メイン"
+  },
+  "common": {
+    "loading": "読み込み中…",
+    "error": "問題が発生しました。",
+    "retry": "再試行",
+    "previous": "前へ",
+    "next": "次へ",
+    "pageOf": "{{page}} / {{total}} ページ",
+    "all": "すべて",
+    "never": "なし",
+    "none": "—",
+    "cancel": "キャンセル"
+  },
+  "validation": {
+    "required": "入力してください。",
+    "email": "正しいメールアドレスを入力してください。",
+    "tooLong": "{{max}} 文字以内で入力してください。"
+  },
+  "risk": {
+    "HIGH": "高リスク",
+    "WATCH": "要観察",
+    "STABLE": "安定"
+  },
+  "login": {
+    "title": "医療者サインイン",
+    "email": "メールアドレス",
+    "password": "パスワード",
+    "submit": "サインイン",
+    "submitting": "サインイン中…",
+    "invalid": "メールアドレスまたはパスワードが正しくありません。",
+    "tooMany": "試行回数が多すぎます。数分後にもう一度お試しください。",
+    "notClinician": "このダッシュボードは医療者専用です。"
+  },
+  "patients": {
+    "title": "担当患者",
+    "search": "氏名・電話番号・IDで検索",
+    "risk": "リスク",
+    "empty": "該当する患者はいません。",
+    "count": "{{count}} 名",
+    "col": {
+      "name": "氏名",
+      "risk": "リスク",
+      "lastCheckIn": "最終チェックイン",
+      "openAlerts": "未対応アラート",
+      "surgery": "手術"
+    }
+  },
+  "patient": {
+    "back": "患者一覧に戻る",
+    "notFound": "患者が見つかりません。",
+    "forbidden": "この患者はあなたの担当ではありません。",
+    "phone": "電話番号",
+    "surgery": "手術",
+    "surgeryDate": "手術日",
+    "dischargeDate": "退院日",
+    "clinician": "担当医療者",
+    "emergencyPhone": "緊急連絡先",
+    "stats": {
+      "title": "過去7日間",
+      "lastCheckIn": "最終チェックイン",
+      "checkIns": "チェックイン",
+      "adherence": "服薬遵守",
+      "adherenceDetail": "{{due}} 回中 {{taken}} 回服用",
+      "noDoses": "予定された服薬なし",
+      "exercise": "運動セッション",
+      "exerciseDetail": "予定 {{planned}} 回中 {{done}} 回",
+      "openAlerts": "未対応アラート",
+      "openAlertsDetail": "高 {{high}} 件、要観察 {{watch}} 件"
+    }
+  },
+  "trends": {
+    "title": "推移",
+    "metric": "項目",
+    "period": "期間",
+    "days": "{{count}} 日間",
+    "empty": "この期間のチェックインはありません。",
+    "scale": "0 = なし、1 = 軽度、2 = 重度",
+    "PAIN": "痛み",
+    "BREATHLESSNESS": "息切れ",
+    "FATIGUE": "疲労感",
+    "HEART_RATE": "心拍数",
+    "BLOOD_PRESSURE": "血圧",
+    "series": {
+      "pain": "痛み (0–10)",
+      "breathlessness": "息切れ",
+      "fatigue": "疲労感",
+      "heartRate": "心拍数 (bpm)",
+      "systolic": "収縮期血圧 (mmHg)",
+      "diastolic": "拡張期血圧 (mmHg)"
+    }
+  },
+  "notes": {
+    "title": "診療メモ",
+    "label": "新しいメモ",
+    "add": "メモを追加",
+    "empty": "メモはまだありません。",
+    "by": "{{name}} · {{date}}"
+  },
+  "alerts": {
+    "title": "アラート",
+    "status": "状態",
+    "severity": "重要度",
+    "empty": "アラートはありません。",
+    "acknowledge": "確認済みにする",
+    "resolve": "解決済みにする",
+    "note": "メモ（任意）",
+    "failed": "アラートを更新できませんでした: {{message}}",
+    "col": {
+      "patient": "患者",
+      "alert": "アラート",
+      "severity": "重要度",
+      "status": "状態",
+      "raised": "発生日時",
+      "actions": "操作"
+    },
+    "statusValue": {
+      "OPEN": "未対応",
+      "ACKNOWLEDGED": "確認済み",
+      "RESOLVED": "解決済み"
+    },
+    "severityValue": {
+      "HIGH": "高",
+      "WATCH": "要観察"
+    }
+  },
+  "alert": {
+    "missedCheckin": "チェックイン未実施",
+    "missedMedication": "服薬の飲み忘れ",
+    "worseningTrend": "症状の悪化",
+    "vitalOutOfRange": "バイタルが範囲外",
+    "emergencyAnswer": "チェックインで緊急の回答",
+    "unknown": "アラート"
+  },
+  "tasks": {
+    "title": "フォローアップタスク",
+    "status": "状態",
+    "empty": "タスクはありません。",
+    "overdue": "期限切れ",
+    "due": "期限 {{date}}",
+    "markDone": "完了にする",
+    "reopen": "再開する",
+    "statusValue": {
+      "OPEN": "未完了",
+      "DONE": "完了"
+    },
+    "col": {
+      "task": "タスク",
+      "patient": "患者",
+      "due": "期限",
+      "status": "状態",
+      "actions": "操作"
+    },
+    "new": "新しいフォローアップタスク",
+    "taskTitle": "タスク",
+    "dueDate": "期限",
+    "create": "タスクを追加",
+    "created": "タスクを追加しました。"
+  }
+}

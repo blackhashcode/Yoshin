@@ -1,0 +1,171 @@
+{
+  "app": {
+    "name": "Yoshin",
+    "tagline": "বাড়িতে হৃদরোগ পুনর্বাসন"
+  },
+  "nav": {
+    "patients": "রোগী",
+    "alerts": "সতর্কতা",
+    "tasks": "কাজ",
+    "signOut": "সাইন আউট",
+    "language": "ভাষা",
+    "main": "প্রধান"
+  },
+  "common": {
+    "loading": "লোড হচ্ছে…",
+    "error": "কিছু একটা ভুল হয়েছে।",
+    "retry": "আবার চেষ্টা করুন",
+    "previous": "আগের",
+    "next": "পরের",
+    "pageOf": "পৃষ্ঠা {{page}} / {{total}}",
+    "all": "সব",
+    "never": "কখনও না",
+    "none": "—",
+    "cancel": "বাতিল"
+  },
+  "validation": {
+    "required": "এই ঘরটি পূরণ করতে হবে।",
+    "email": "সঠিক ইমেল ঠিকানা লিখুন।",
+    "tooLong": "সর্বোচ্চ {{max}} অক্ষর ব্যবহার করুন।"
+  },
+  "risk": {
+    "HIGH": "উচ্চ ঝুঁকি",
+    "WATCH": "নজরে রাখুন",
+    "STABLE": "স্থিতিশীল"
+  },
+  "login": {
+    "title": "চিকিৎসক সাইন ইন",
+    "email": "ইমেল",
+    "password": "পাসওয়ার্ড",
+    "submit": "সাইন ইন",
+    "submitting": "সাইন ইন হচ্ছে…",
+    "invalid": "ইমেল বা পাসওয়ার্ড ভুল।",
+    "tooMany": "অনেকবার চেষ্টা করা হয়েছে। কয়েক মিনিট পরে আবার চেষ্টা করুন।",
+    "notClinician": "এই ড্যাশবোর্ড শুধু চিকিৎসকদের জন্য।"
+  },
+  "patients": {
+    "title": "আমার রোগী",
+    "search": "নাম, ফোন বা আইডি দিয়ে খুঁজুন",
+    "risk": "ঝুঁকি",
+    "empty": "কোনো রোগী মেলেনি।",
+    "count": "{{count}} জন রোগী",
+    "col": {
+      "name": "নাম",
+      "risk": "ঝুঁকি",
+      "lastCheckIn": "শেষ চেক-ইন",
+      "openAlerts": "খোলা সতর্কতা",
+      "surgery": "অস্ত্রোপচার"
+    }
+  },
+  "patient": {
+    "back": "রোগীর তালিকায় ফিরুন",
+    "notFound": "রোগী পাওয়া যায়নি।",
+    "forbidden": "এই রোগী আপনার দায়িত্বে নেই।",
+    "phone": "ফোন",
+    "surgery": "অস্ত্রোপচার",
+    "surgeryDate": "অস্ত্রোপচারের তারিখ",
+    "dischargeDate": "ছাড়পত্রের তারিখ",
+    "clinician": "চিকিৎসক",
+    "emergencyPhone": "জরুরি যোগাযোগ",
+    "stats": {
+      "title": "গত ৭ দিন",
+      "lastCheckIn": "শেষ চেক-ইন",
+      "checkIns": "চেক-ইন",
+      "adherence": "ওষুধ সেবন",
+      "adherenceDetail": "{{due}}টির মধ্যে {{taken}}টি ডোজ",
+      "noDoses": "কোনো ডোজ বাকি ছিল না",
+      "exercise": "ব্যায়াম সেশন",
+      "exerciseDetail": "পরিকল্পিত {{planned}}টির মধ্যে {{done}}টি",
+      "openAlerts": "খোলা সতর্কতা",
+      "openAlertsDetail": "{{high}}টি উচ্চ, {{watch}}টি নজরে"
+    }
+  },
+  "trends": {
+    "title": "প্রবণতা",
+    "metric": "পরিমাপ",
+    "period": "সময়কাল",
+    "days": "{{count}} দিন",
+    "empty": "এই সময়ে কোনো চেক-ইন নেই।",
+    "scale": "০ = নেই, ১ = হালকা, ২ = তীব্র",
+    "PAIN": "ব্যথা",
+    "BREATHLESSNESS": "শ্বাসকষ্ট",
+    "FATIGUE": "ক্লান্তি",
+    "HEART_RATE": "হৃদস্পন্দন",
+    "BLOOD_PRESSURE": "রক্তচাপ",
+    "series": {
+      "pain": "ব্যথা (০–১০)",
+      "breathlessness": "শ্বাসকষ্ট",
+      "fatigue": "ক্লান্তি",
+      "heartRate": "হৃদস্পন্দন (bpm)",
+      "systolic": "সিস্টোলিক (mmHg)",
+      "diastolic": "ডায়াস্টোলিক (mmHg)"
+    }
+  },
+  "notes": {
+    "title": "চিকিৎসা নোট",
+    "label": "নতুন নোট",
+    "add": "নোট যোগ করুন",
+    "empty": "এখনও কোনো নোট নেই।",
+    "by": "{{name}} · {{date}}"
+  },
+  "alerts": {
+    "title": "সতর্কতা",
+    "status": "অবস্থা",
+    "severity": "গুরুত্ব",
+    "empty": "কোনো সতর্কতা নেই।",
+    "acknowledge": "স্বীকার করুন",
+    "resolve": "সমাধান করুন",
+    "note": "নোট (ঐচ্ছিক)",
+    "failed": "সতর্কতা হালনাগাদ করা যায়নি: {{message}}",
+    "col": {
+      "patient": "রোগী",
+      "alert": "সতর্কতা",
+      "severity": "গুরুত্ব",
+      "status": "অবস্থা",
+      "raised": "সময়",
+      "actions": "পদক্ষেপ"
+    },
+    "statusValue": {
+      "OPEN": "খোলা",
+      "ACKNOWLEDGED": "স্বীকৃত",
+      "RESOLVED": "সমাধান হয়েছে"
+    },
+    "severityValue": {
+      "HIGH": "উচ্চ",
+      "WATCH": "নজরে"
+    }
+  },
+  "alert": {
+    "missedCheckin": "চেক-ইন বাদ পড়েছে",
+    "missedMedication": "ওষুধের ডোজ বাদ পড়েছে",
+    "worseningTrend": "উপসর্গ বাড়ছে",
+    "vitalOutOfRange": "শারীরিক মাপ সীমার বাইরে",
+    "emergencyAnswer": "চেক-ইনে জরুরি উত্তর",
+    "unknown": "সতর্কতা"
+  },
+  "tasks": {
+    "title": "ফলো-আপ কাজ",
+    "status": "অবস্থা",
+    "empty": "কোনো কাজ নেই।",
+    "overdue": "সময় পেরিয়ে গেছে",
+    "due": "শেষ তারিখ {{date}}",
+    "markDone": "সম্পন্ন",
+    "reopen": "আবার খুলুন",
+    "statusValue": {
+      "OPEN": "খোলা",
+      "DONE": "সম্পন্ন"
+    },
+    "col": {
+      "task": "কাজ",
+      "patient": "রোগী",
+      "due": "শেষ তারিখ",
+      "status": "অবস্থা",
+      "actions": "পদক্ষেপ"
+    },
+    "new": "নতুন ফলো-আপ কাজ",
+    "taskTitle": "কাজ",
+    "dueDate": "শেষ তারিখ",
+    "create": "কাজ যোগ করুন",
+    "created": "কাজ যোগ হয়েছে।"
+  }
+}

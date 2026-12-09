@@ -1,0 +1,171 @@
+{
+  "app": {
+    "name": "Yoshin",
+    "tagline": "Cardiac home rehabilitation"
+  },
+  "nav": {
+    "patients": "Patients",
+    "alerts": "Alerts",
+    "tasks": "Tasks",
+    "signOut": "Sign out",
+    "language": "Language",
+    "main": "Main"
+  },
+  "common": {
+    "loading": "Loading…",
+    "error": "Something went wrong.",
+    "retry": "Try again",
+    "previous": "Previous",
+    "next": "Next",
+    "pageOf": "Page {{page}} of {{total}}",
+    "all": "All",
+    "never": "Never",
+    "none": "—",
+    "cancel": "Cancel"
+  },
+  "validation": {
+    "required": "This field is required.",
+    "email": "Enter a valid email address.",
+    "tooLong": "Use at most {{max}} characters."
+  },
+  "risk": {
+    "HIGH": "High risk",
+    "WATCH": "Watch",
+    "STABLE": "Stable"
+  },
+  "login": {
+    "title": "Clinician sign in",
+    "email": "Email",
+    "password": "Password",
+    "submit": "Sign in",
+    "submitting": "Signing in…",
+    "invalid": "Email or password is incorrect.",
+    "tooMany": "Too many attempts. Wait a few minutes and try again.",
+    "notClinician": "This dashboard is for clinicians."
+  },
+  "patients": {
+    "title": "My patients",
+    "search": "Search name, phone or ID",
+    "risk": "Risk",
+    "empty": "No patients match.",
+    "count": "{{count}} patients",
+    "col": {
+      "name": "Name",
+      "risk": "Risk",
+      "lastCheckIn": "Last check-in",
+      "openAlerts": "Open alerts",
+      "surgery": "Surgery"
+    }
+  },
+  "patient": {
+    "back": "Back to patients",
+    "notFound": "Patient not found.",
+    "forbidden": "This patient is not assigned to you.",
+    "phone": "Phone",
+    "surgery": "Surgery",
+    "surgeryDate": "Surgery date",
+    "dischargeDate": "Discharge date",
+    "clinician": "Clinician",
+    "emergencyPhone": "Emergency contact",
+    "stats": {
+      "title": "Last 7 days",
+      "lastCheckIn": "Last check-in",
+      "checkIns": "Check-ins",
+      "adherence": "Medication adherence",
+      "adherenceDetail": "{{taken}} of {{due}} doses",
+      "noDoses": "No doses due",
+      "exercise": "Exercise sessions",
+      "exerciseDetail": "{{done}} of {{planned}} planned",
+      "openAlerts": "Open alerts",
+      "openAlertsDetail": "{{high}} high, {{watch}} watch"
+    }
+  },
+  "trends": {
+    "title": "Trends",
+    "metric": "Measure",
+    "period": "Period",
+    "days": "{{count}} days",
+    "empty": "No check-ins in this period.",
+    "scale": "0 = none, 1 = mild, 2 = severe",
+    "PAIN": "Pain",
+    "BREATHLESSNESS": "Breathlessness",
+    "FATIGUE": "Fatigue",
+    "HEART_RATE": "Heart rate",
+    "BLOOD_PRESSURE": "Blood pressure",
+    "series": {
+      "pain": "Pain (0–10)",
+      "breathlessness": "Breathlessness",
+      "fatigue": "Fatigue",
+      "heartRate": "Heart rate (bpm)",
+      "systolic": "Systolic (mmHg)",
+      "diastolic": "Diastolic (mmHg)"
+    }
+  },
+  "notes": {
+    "title": "Clinical notes",
+    "label": "New note",
+    "add": "Add note",
+    "empty": "No notes yet.",
+    "by": "{{name}} · {{date}}"
+  },
+  "alerts": {
+    "title": "Alerts",
+    "status": "Status",
+    "severity": "Severity",
+    "empty": "No alerts.",
+    "acknowledge": "Acknowledge",
+    "resolve": "Resolve",
+    "note": "Note (optional)",
+    "failed": "Could not update the alert: {{message}}",
+    "col": {
+      "patient": "Patient",
+      "alert": "Alert",
+      "severity": "Severity",
+      "status": "Status",
+      "raised": "Raised",
+      "actions": "Actions"
+    },
+    "statusValue": {
+      "OPEN": "Open",
+      "ACKNOWLEDGED": "Acknowledged",
+      "RESOLVED": "Resolved"
+    },
+    "severityValue": {
+      "HIGH": "High",
+      "WATCH": "Watch"
+    }
+  },
+  "alert": {
+    "missedCheckin": "Missed check-in",
+    "missedMedication": "Missed medication doses",
+    "worseningTrend": "Symptoms getting worse",
+    "vitalOutOfRange": "Vital sign out of range",
+    "emergencyAnswer": "Emergency answer in check-in",
+    "unknown": "Alert"
+  },
+  "tasks": {
+    "title": "Follow-up tasks",
+    "status": "Status",
+    "empty": "No tasks.",
+    "overdue": "Overdue",
+    "due": "Due {{date}}",
+    "markDone": "Mark done",
+    "reopen": "Reopen",
+    "statusValue": {
+      "OPEN": "Open",
+      "DONE": "Done"
+    },
+    "col": {
+      "task": "Task",
+      "patient": "Patient",
+      "due": "Due",
+      "status": "Status",
+      "actions": "Actions"
+    },
+    "new": "New follow-up task",
+    "taskTitle": "Task",
+    "dueDate": "Due date",
+    "create": "Add task",
+    "created": "Task added."
+  }
+}
