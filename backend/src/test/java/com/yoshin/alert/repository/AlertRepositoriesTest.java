@@ -107,11 +107,11 @@ class AlertRepositoriesTest {
         alert(fixtures.patient(clinic, fixtures.clinician(clinic)), AlertType.MISSED_CHECKIN, AlertSeverity.HIGH);
         em.flush();
 
-        assertThat(alerts.findForClinician(clinician.getId(), null, null, PageRequest.of(0, 20)).getContent())
+        assertThat(alerts.findForClinician(clinician.getId(), null, null, null, PageRequest.of(0, 20)).getContent())
                 .extracting(Alert::getId).containsExactlyInAnyOrder(high.getId(), watch.getId(), resolved.getId());
-        assertThat(alerts.findForClinician(clinician.getId(), AlertStatus.OPEN, AlertSeverity.HIGH, PageRequest.of(0, 20))
+        assertThat(alerts.findForClinician(clinician.getId(), AlertStatus.OPEN, AlertSeverity.HIGH, null, PageRequest.of(0, 20))
                 .getContent()).extracting(Alert::getId).containsExactly(high.getId());
-        assertThat(alerts.findForClinician(clinician.getId(), AlertStatus.RESOLVED, null, PageRequest.of(0, 20))
+        assertThat(alerts.findForClinician(clinician.getId(), AlertStatus.RESOLVED, null, null, PageRequest.of(0, 20))
                 .getContent()).extracting(Alert::getId).containsExactly(resolved.getId());
     }
 

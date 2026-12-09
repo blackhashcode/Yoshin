@@ -47,10 +47,12 @@ public interface AlertRepository extends JpaRepository<Alert, UUID> {
               and a.deletedAt is null
               and (:status is null or a.status = :status)
               and (:severity is null or a.severity = :severity)
+              and (:patientId is null or a.patientId = :patientId)
             """)
     Page<Alert> findForClinician(@Param("clinicianId") UUID clinicianId,
                                  @Param("status") AlertStatus status,
                                  @Param("severity") AlertSeverity severity,
+                                 @Param("patientId") UUID patientId,
                                  Pageable pageable);
 
     /** Highest open severity per patient, for risk-level derivation in bulk. */
@@ -62,4 +64,19 @@ public interface AlertRepository extends JpaRepository<Alert, UUID> {
     List<Object[]> findOpenSeverities(@Param("patientIds") Collection<UUID> patientIds);
 
     List<Alert> findByPatientIdAndUpdatedAtAfter(UUID patientId, Instant since);
+
+    /**
+     * For /sync/pull: alerts addressed to this user whose alert or read state changed after {@code since}
+     * (soft-deleted ones included), with the user's read time.
+     */
+    @Query("""
+            select a, r.readAt from Alert a
+            join AlertRecipient r on r.alertId = a.id
+            where r.userId = :userId and a.patientId in :patientIds
+              and (a.updatedAt > :since or r.updatedAt > :since)
+            order by a.createdAt
+            """)
+    List<Object[]> findChangedForRecipient(@Param("userId") UUID userId,
+                                           @Param("patientIds") Collection<UUID> patientIds,
+                                           @Param("since") Instant since);
 }

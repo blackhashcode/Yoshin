@@ -53,6 +53,14 @@ Inside each module: `api/` (controllers, DTOs), `domain/` (entities), `service/`
     data, load it in `RuleContextFactory`. Document it in docs/data-model.md ("Alert rules").
   - The periodic job (`MissedActivityJob`, every 15 min) runs on every instance; add a lock
     (e.g. ShedLock) before running more than one.
+- Offline sync: `/sync/push` stores each item through the same service as the single-record endpoint
+  (`CheckInService`, `MedicationLogService`, `ExerciseSessionService`), one transaction per item, so
+  rules and idempotency behave the same online and offline. New synced record types follow that
+  pattern; `/sync/pull` must return soft-deleted rows when `since` is given.
+- Lists that sort on computed values (e.g. the patient list) map `sort` keys through a whitelist;
+  never concatenate client input into JPQL.
+- Accounts a clinician creates get a random PIN from `InitialPinGenerator`, returned once and stored
+  only as a BCrypt hash.
 - Seed sample data with a `local` profile only: `db/seed/R__seed_sample_data.sql` (Flyway adds
   `db/seed` only under the `local` profile). Sample logins are listed at the top of that file.
 - Annotate every controller with OpenAPI annotations (summary, responses, examples).

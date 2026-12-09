@@ -76,7 +76,7 @@ class CheckInFlowApiTest {
         submit(patient, checkIn(UUID.randomUUID(), Instant.now(), 2, "NONE", 125, false))
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.checkIn.emergencyFlag").value(false))
-                .andExpect(jsonPath("$.alerts", hasSize(0)))
+                .andExpect(jsonPath("$.alertsRaised", hasSize(0)))
                 .andExpect(jsonPath("$.riskLevel").value("STABLE"));
 
         assertThat(risk()).isEqualTo(RiskLevel.STABLE);
@@ -88,12 +88,12 @@ class CheckInFlowApiTest {
 
         submit(patient, checkIn(id, Instant.now(), 2, "NONE", 172, false))
                 .andExpect(status().isCreated())
-                .andExpect(jsonPath("$.alerts", hasSize(1)))
-                .andExpect(jsonPath("$.alerts[0].type").value("VITAL_OUT_OF_RANGE"))
-                .andExpect(jsonPath("$.alerts[0].severity").value("WATCH"))
-                .andExpect(jsonPath("$.alerts[0].sourceCheckInId").value(id.toString()))
-                .andExpect(jsonPath("$.alerts[0].details.violations[0].vital").value("systolic"))
-                .andExpect(jsonPath("$.alerts[0].details.violations[0].value").value(172))
+                .andExpect(jsonPath("$.alertsRaised", hasSize(1)))
+                .andExpect(jsonPath("$.alertsRaised[0].type").value("VITAL_OUT_OF_RANGE"))
+                .andExpect(jsonPath("$.alertsRaised[0].severity").value("WATCH"))
+                .andExpect(jsonPath("$.alertsRaised[0].sourceCheckInId").value(id.toString()))
+                .andExpect(jsonPath("$.alertsRaised[0].details.violations[0].vital").value("systolic"))
+                .andExpect(jsonPath("$.alertsRaised[0].details.violations[0].value").value(172))
                 .andExpect(jsonPath("$.riskLevel").value("WATCH"));
 
         Alert alert = alerts.findBySourceCheckInIdAndDeletedAtIsNull(id).getFirst();
@@ -108,8 +108,8 @@ class CheckInFlowApiTest {
         submit(patient, checkIn(UUID.randomUUID(), Instant.now(), 6, "NONE", 120, true))
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.checkIn.emergencyFlag").value(true))
-                .andExpect(jsonPath("$.alerts[0].type").value("EMERGENCY_ANSWER"))
-                .andExpect(jsonPath("$.alerts[0].severity").value("HIGH"))
+                .andExpect(jsonPath("$.alertsRaised[0].type").value("EMERGENCY_ANSWER"))
+                .andExpect(jsonPath("$.alertsRaised[0].severity").value("HIGH"))
                 .andExpect(jsonPath("$.riskLevel").value("HIGH"));
 
         assertThat(risk()).isEqualTo(RiskLevel.HIGH);
@@ -119,7 +119,7 @@ class CheckInFlowApiTest {
     void oneCheckInCanRaiseSeveralAlerts() throws Exception {
         submit(patient, checkIn(UUID.randomUUID(), Instant.now(), 6, "SEVERE", 85, false))
                 .andExpect(status().isCreated())
-                .andExpect(jsonPath("$.alerts", hasSize(2)))
+                .andExpect(jsonPath("$.alertsRaised", hasSize(2)))
                 .andExpect(jsonPath("$.riskLevel").value("HIGH"));
     }
 
@@ -147,7 +147,7 @@ class CheckInFlowApiTest {
         submit(patient, body)
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.checkIn.id").value(id.toString()))
-                .andExpect(jsonPath("$.alerts", hasSize(1)));
+                .andExpect(jsonPath("$.alertsRaised", hasSize(1)));
 
         assertThat(checkIns.findByPatientIdAndDeletedAtIsNull(patient.current().patientId(),
                 org.springframework.data.domain.Pageable.unpaged()).getTotalElements()).isEqualTo(1);

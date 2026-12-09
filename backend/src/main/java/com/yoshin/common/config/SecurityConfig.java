@@ -42,7 +42,7 @@ public class SecurityConfig {
 
     static final String[] CLINICIAN_PATHS = {
         "/api/v1/patients/**", "/api/v1/alerts/**", "/api/v1/tasks/**",
-        "/api/v1/dashboard/**", "/api/v1/alert-settings/**"
+        "/api/v1/dashboard/**", "/api/v1/alert-settings/**", "/api/v1/exercises/**"
     };
 
     @Bean

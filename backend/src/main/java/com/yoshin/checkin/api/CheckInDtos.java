@@ -48,6 +48,6 @@ public final class CheckInDtos {
             Instant createdAt) {}
 
     @Schema(description = "The stored check-in, the alerts it raised and the patient's risk level afterwards. "
-            + "On a repeated request, `alerts` lists the alerts that check-in raised the first time.")
-    public record CheckInResult(CheckInResponse checkIn, List<AlertResponse> alerts, RiskLevel riskLevel) {}
+            + "On a repeated request, `alertsRaised` lists the alerts that check-in raised the first time.")
+    public record CheckInResult(CheckInResponse checkIn, List<AlertResponse> alertsRaised, RiskLevel riskLevel) {}
 }

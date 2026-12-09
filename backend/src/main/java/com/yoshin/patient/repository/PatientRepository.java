@@ -18,6 +18,8 @@ public interface PatientRepository extends JpaRepository<Patient, UUID> {
 
     Page<Patient> findByAssignedClinicianIdAndDeletedAtIsNull(UUID clinicianId, Pageable pageable);
 
+    List<Patient> findByAssignedClinicianIdAndDeletedAtIsNull(UUID clinicianId);
+
     Page<Patient> findByAssignedClinicianIdAndRiskLevelAndDeletedAtIsNull(
             UUID clinicianId, RiskLevel riskLevel, Pageable pageable);
 
