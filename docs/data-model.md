@@ -37,7 +37,7 @@ they register), `name`, `phone`, `relationship`, `receives_alerts` (bool).
 **check_in** [sync, append-only] — `patient_id`, `checked_in_at`, `pain` (0–10),
 `breathlessness` (NONE | MILD | SEVERE), `fatigue` (NONE | MILD | SEVERE),
 `heart_rate` (nullable), `systolic` (nullable), `diastolic` (nullable),
-`chest_pain` (bool), `emergency_flag` (bool; set by the server = `chest_pain` OR `breathlessness = SEVERE`), `notes` (nullable), `source` (APP | CLINICIAN).
+`chest_pain` (bool), `emergency_flag` (bool; set by the server = `chest_pain` OR `breathlessness = SEVERE`), `notes` (nullable; the app writes `not asked: emergency` when an emergency answer ended the check-in early), `source` (APP | CLINICIAN).
 Index: (`patient_id`, `checked_in_at` desc).
 
 ## Exercise

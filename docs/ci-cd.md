@@ -12,7 +12,7 @@ template (`.github/pull_request_template.md`) holds the review checklist: tests,
 |---|---|---|---|
 | `backend.yml` | `backend/**` changes | JDK 21 + Gradle cache, `./gradlew build` (compile + all tests). On `main` only: Docker image pushed to GHCR | `backend-test-reports` |
 | `web.yml` | `web-dashboard/**` changes | Node LTS + npm cache, `npm ci`, lint, type-check, Vitest with coverage, Vite build | `web-dist`, `web-coverage` |
-| `mobile.yml` | `mobile/**` changes | JDK 21 + Gradle cache, `./gradlew lint testDebugUnitTest assembleDebug` | `mobile-debug-apk`, `mobile-reports` |
+| `mobile.yml` | `mobile/**` changes | JDK 21 + Gradle cache, installs `platforms;android-37.1`, `./gradlew lint testDebugUnitTest assembleDebug` | `mobile-debug-apk`, `mobile-reports` |
 
 Artifacts are kept for 14 days and are downloadable from the run's summary page.
 
@@ -53,17 +53,21 @@ The image never runs the `local` profile, so the sample seed data is not loaded.
 
 ## Web dashboard and mobile
 
-Both apps are not scaffolded yet. Until `web-dashboard/package.json` (web) or `mobile/gradlew`
-(mobile) exists, the workflow's first job notes that the project is missing and the build job is
-skipped, so the check passes. Once the project is added, the full build runs with no change to the
-workflow.
+Both workflows start with a small "Detect project" job that skips the build when the app folder has
+no project (`web-dashboard/package.json`, `mobile/gradlew`). Both apps exist now, so the build
+always runs; the check only matters for a fresh fork or a branch without the app.
 
-The web workflow expects these `package.json` scripts: `lint`, `typecheck` (e.g. `tsc --noEmit`)
-and `build`, plus Vitest with `@vitest/coverage-v8`. A `package-lock.json` must be committed
-(`npm ci` and the cache need it).
+Web: the workflow uses the `package.json` scripts `lint`, `typecheck` and `build`, plus Vitest with
+`@vitest/coverage-v8`. `package-lock.json` is committed (`npm ci` and the cache need it).
 
-The mobile workflow uses the Android SDK preinstalled on `ubuntu-latest`. Commit the Gradle wrapper
-(`gradlew`, `gradle/wrapper/`) with LF line endings; `local.properties` stays gitignored.
+Mobile: the Android SDK comes preinstalled on `ubuntu-latest`. The workflow adds the platform the
+app compiles against (API 37.1), because the runner image may not have it yet. Unit tests include
+Robolectric (Room, WorkManager, Compose UI), so no emulator is needed in CI. The Gradle wrapper is
+committed with LF line endings and the executable bit; `local.properties` stays gitignored, and
+the build falls back to `http://10.0.2.2:8080/` for the API base URL.
+
+Neither app is deployed yet: the web build (`web-dist`) and the debug APK (`mobile-debug-apk`) are
+only kept as run artifacts.
 
 ## Running the same checks locally
 

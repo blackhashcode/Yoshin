@@ -56,7 +56,11 @@ jobs:
           distribution: temurin
           java-version: "21"
 
-      # The Android SDK is preinstalled on ubuntu-latest (ANDROID_HOME)
+      # The Android SDK is preinstalled on ubuntu-latest (ANDROID_HOME); add the platform the app
+      # compiles against in case the runner image does not have it yet.
+      - name: Install Android platform
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "platforms;android-37.1" > /dev/null
+
       - name: Set up Gradle (with cache)
         uses: gradle/actions/setup-gradle@v4
         with:
