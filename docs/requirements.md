@@ -27,6 +27,13 @@ low-cost, offline-capable app, and help clinicians see who needs attention first
 - **FR-6 Reminders** — Daily check-in reminder; medication reminders at scheduled times.
 - **FR-7 Emergency screen** — Emergency answers (e.g. chest pain) open an immediate
   "call emergency now" screen with one-tap calling. Works offline.
+  - Check-in order: pain → breathlessness → fatigue → chest pain → heart rate (optional) →
+    blood pressure (optional) → review. Severe breathlessness or chest pain = yes saves the
+    check-in at once and opens the emergency screen. Questions not yet asked get their mildest
+    value and the note `not asked: emergency`; the server raises the HIGH alert on the next sync.
+  - The app opens the phone's dialer with the number filled in (national emergency number,
+    plus the patient's `emergency_phone` when it differs). Android does not let apps place
+    emergency calls directly. The screen is also reachable from the sign-in screen.
 
 ### Alerts (backend)
 - **FR-8 Rule engine** — Evaluates rules on each check-in and on a schedule:
