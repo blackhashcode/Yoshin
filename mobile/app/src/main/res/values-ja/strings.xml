@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Japanese. Placeholder draft translation: Japanese is out of prototype scope; review before use. -->
+<resources>
+    <string name="app_name">養心</string>
+    <string name="common_back">戻る</string>
+    <string name="common_next">次へ</string>
+    <string name="common_skip">スキップ</string>
+    <string name="common_close">閉じる</string>
+    <string name="common_cancel">キャンセル</string>
+    <string name="common_retry">もう一度</string>
+    <string name="answer_yes">はい</string>
+    <string name="answer_no">いいえ</string>
+    <string name="level_none">なし</string>
+    <string name="level_mild">少し</string>
+    <string name="level_severe">とても強い</string>
+    <string name="login_title">サインイン</string>
+    <string name="login_intro">医療チームから受け取った電話番号とPINを入力してください。</string>
+    <string name="login_phone">電話番号</string>
+    <string name="login_phone_hint">01700000000</string>
+    <string name="login_pin">PIN（4〜6桁）</string>
+    <string name="login_submit">サインイン</string>
+    <string name="login_submitting">サインイン中…</string>
+    <string name="login_error_phone">電話番号を確認してください。</string>
+    <string name="login_error_pin">PINは4〜6桁の数字です。</string>
+    <string name="login_error_wrong">電話番号またはPINが正しくありません。</string>
+    <string name="login_error_too_many">試行回数が多すぎます。数分後にもう一度お試しください。</string>
+    <string name="login_error_not_patient">このアプリは患者さん用です。医療者はWebダッシュボードを使用してください。</string>
+    <string name="login_error_offline">インターネットに接続されていません。最初のサインインには接続が必要です。</string>
+    <string name="login_error_server">問題が発生しました。後でもう一度お試しください。</string>
+    <string name="home_greeting">こんにちは、%1$sさん</string>
+    <string name="home_greeting_plain">こんにちは</string>
+    <string name="home_today_todo">今日のチェックインはまだです</string>
+    <string name="home_today_done">今日のチェックインは完了しました</string>
+    <string name="home_today_done_at">%1$sに完了</string>
+    <string name="home_start_checkin">今日のチェックインを始める</string>
+    <string name="home_checkin_again">もう一度チェックインする</string>
+    <string name="home_sign_out">サインアウト</string>
+    <string name="home_sign_out_confirm">この端末で養心からサインアウトしますか？</string>
+    <string name="sync_running">送信中…</string>
+    <string name="sync_all_sent">すべて送信済み</string>
+    <string name="sync_last">最終送信 %1$s</string>
+    <string name="sync_never">まだ送信していません</string>
+    <string name="sync_now">今すぐ送信</string>
+    <string name="checkin_progress">質問 %1$d / %2$d</string>
+    <string name="checkin_q_pain">今日の痛みはどのくらいですか？</string>
+    <string name="checkin_q_pain_hint">0は痛みなし、10は最も強い痛みです。</string>
+    <string name="checkin_q_breathlessness">息切れはありますか？</string>
+    <string name="checkin_q_fatigue">疲れを感じますか？</string>
+    <string name="checkin_q_chest_pain">今、胸の痛みはありますか？</string>
+    <string name="checkin_q_heart_rate">心拍数はいくつですか？</string>
+    <string name="checkin_q_blood_pressure">血圧はいくつですか？</string>
+    <string name="checkin_optional_hint">測定機器がない場合は「スキップ」を押してください。</string>
+    <string name="checkin_heart_rate_label">1分間の拍数</string>
+    <string name="checkin_systolic_label">上の値（収縮期）</string>
+    <string name="checkin_diastolic_label">下の値（拡張期）</string>
+    <string name="checkin_error_heart_rate">心拍数は%1$d〜%2$dの間で入力してください。</string>
+    <string name="checkin_error_systolic">上の値は%1$d〜%2$dの間で入力してください。</string>
+    <string name="checkin_error_diastolic">下の値は%1$d〜%2$dの間で入力してください。</string>
+    <string name="checkin_error_bp_incomplete">両方の値を入力するか、「スキップ」を押してください。</string>
+    <string name="checkin_error_bp_order">上の値は下の値より大きくなければなりません。</string>
+    <string name="checkin_review_title">回答を確認してください</string>
+    <string name="checkin_review_pain">痛み</string>
+    <string name="checkin_review_breathlessness">息切れ</string>
+    <string name="checkin_review_fatigue">疲れ</string>
+    <string name="checkin_review_chest_pain">胸の痛み</string>
+    <string name="checkin_review_heart_rate">心拍数</string>
+    <string name="checkin_review_blood_pressure">血圧</string>
+    <string name="checkin_review_skipped">スキップ</string>
+    <string name="checkin_submit">チェックインを保存</string>
+    <string name="checkin_saving">保存中…</string>
+    <string name="checkin_save_failed">この端末に保存できませんでした。もう一度お試しください。</string>
+    <string name="checkin_offline_note">回答はまずこの端末に保存され、インターネットにつながったときに送信されます。</string>
+    <string name="emergency_open">緊急</string>
+    <string name="emergency_open_hint">胸の痛みや強い息苦しさがあれば「緊急」を押してください。</string>
+    <string name="emergency_title">緊急</string>
+    <string name="emergency_from_checkin">回答の内容から、すぐに対応が必要です。</string>
+    <string name="emergency_body">胸の痛みや強い息切れがある場合は、すぐに電話してください。待たないでください。</string>
+    <string name="emergency_call_number">%1$sに電話</string>
+    <string name="emergency_call_contact">連絡先 %1$s に電話</string>
+    <string name="emergency_works_offline">電話はインターネットなしで使えます。端末がオンラインに戻ると、医療チームにも回答が届きます。</string>
+    <string name="emergency_done">ホームに戻る</string>
+    <plurals name="sync_pending">
+        <item quantity="other">%d件の回答が送信待ちです</item>
+    </plurals>
+    <plurals name="sync_waiting_offline">
+        <item quantity="other">オフライン：%d件の回答は後で送信されます</item>
+    </plurals>
+    <plurals name="sync_rejected">
+        <item quantity="other">%d件の回答が受け付けられませんでした。医療チームに伝えてください。</item>
+    </plurals>
+    <plurals name="home_sign_out_pending">
+        <item quantity="other">%d件の回答がまだ送信されていません。サインアウトすると失われます。</item>
+    </plurals>
+</resources>

@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="app_name">Yoshin</string>
+    <string name="common_back">Back</string>
+    <string name="common_next">Next</string>
+    <string name="common_skip">Skip</string>
+    <string name="common_close">Close</string>
+    <string name="common_cancel">Cancel</string>
+    <string name="common_retry">Try again</string>
+    <string name="answer_yes">Yes</string>
+    <string name="answer_no">No</string>
+    <string name="level_none">None</string>
+    <string name="level_mild">A little</string>
+    <string name="level_severe">A lot</string>
+    <string name="login_title">Sign in</string>
+    <string name="login_intro">Use the phone number and PIN your care team gave you.</string>
+    <string name="login_phone">Phone number</string>
+    <string name="login_phone_hint">01700000000</string>
+    <string name="login_pin">PIN (4 to 6 digits)</string>
+    <string name="login_submit">Sign in</string>
+    <string name="login_submitting">Signing in…</string>
+    <string name="login_error_phone">Please check the phone number.</string>
+    <string name="login_error_pin">The PIN must be 4 to 6 digits.</string>
+    <string name="login_error_wrong">Phone number or PIN is not correct.</string>
+    <string name="login_error_too_many">Too many tries. Please wait a few minutes and try again.</string>
+    <string name="login_error_not_patient">This app is for patients. Clinicians use the web dashboard.</string>
+    <string name="login_error_offline">No internet. You need a connection to sign in the first time.</string>
+    <string name="login_error_server">Something went wrong. Please try again later.</string>
+    <string name="home_greeting">Hello, %1$s</string>
+    <string name="home_greeting_plain">Hello</string>
+    <string name="home_today_todo">Today\'s check-in is not done yet</string>
+    <string name="home_today_done">Today\'s check-in is done</string>
+    <string name="home_today_done_at">Done at %1$s</string>
+    <string name="home_start_checkin">Start today\'s check-in</string>
+    <string name="home_checkin_again">Check in again</string>
+    <string name="home_sign_out">Sign out</string>
+    <string name="home_sign_out_confirm">Sign out of Yoshin on this phone?</string>
+    <string name="sync_running">Sending…</string>
+    <string name="sync_all_sent">Everything is sent</string>
+    <string name="sync_last">Last sent %1$s</string>
+    <string name="sync_never">Not sent yet</string>
+    <string name="sync_now">Send now</string>
+    <string name="checkin_progress" tools:ignore="PluralsCandidate">Question %1$d of %2$d</string>
+    <string name="checkin_q_pain">How much pain do you have today?</string>
+    <string name="checkin_q_pain_hint">0 means no pain, 10 means the worst pain.</string>
+    <string name="checkin_q_breathlessness">Are you short of breath?</string>
+    <string name="checkin_q_fatigue">Do you feel tired?</string>
+    <string name="checkin_q_chest_pain">Do you have chest pain right now?</string>
+    <string name="checkin_q_heart_rate">What is your heart rate?</string>
+    <string name="checkin_q_blood_pressure">What is your blood pressure?</string>
+    <string name="checkin_optional_hint">If you have no device to measure it, tap Skip.</string>
+    <string name="checkin_heart_rate_label">Beats per minute</string>
+    <string name="checkin_systolic_label">Top number (systolic)</string>
+    <string name="checkin_diastolic_label">Bottom number (diastolic)</string>
+    <string name="checkin_error_heart_rate" tools:ignore="PluralsCandidate">Heart rate must be between %1$d and %2$d.</string>
+    <string name="checkin_error_systolic" tools:ignore="PluralsCandidate">The top number must be between %1$d and %2$d.</string>
+    <string name="checkin_error_diastolic" tools:ignore="PluralsCandidate">The bottom number must be between %1$d and %2$d.</string>
+    <string name="checkin_error_bp_incomplete">Please enter both numbers, or tap Skip.</string>
+    <string name="checkin_error_bp_order">The top number must be bigger than the bottom number.</string>
+    <string name="checkin_review_title">Check your answers</string>
+    <string name="checkin_review_pain">Pain</string>
+    <string name="checkin_review_breathlessness">Short of breath</string>
+    <string name="checkin_review_fatigue">Tired</string>
+    <string name="checkin_review_chest_pain">Chest pain</string>
+    <string name="checkin_review_heart_rate">Heart rate</string>
+    <string name="checkin_review_blood_pressure">Blood pressure</string>
+    <string name="checkin_review_skipped">Skipped</string>
+    <string name="checkin_submit">Save check-in</string>
+    <string name="checkin_saving">Saving…</string>
+    <string name="checkin_save_failed">Could not save on this phone. Please try again.</string>
+    <string name="checkin_offline_note">Your answers are saved on this phone first and sent when there is internet.</string>
+    <string name="emergency_open">Emergency</string>
+    <string name="emergency_open_hint">Chest pain or cannot breathe? Tap Emergency.</string>
+    <string name="emergency_title">Emergency</string>
+    <string name="emergency_from_checkin">Your answers need urgent attention.</string>
+    <string name="emergency_body">If you have chest pain or severe shortness of breath, call now. Do not wait.</string>
+    <string name="emergency_call_number">Call %1$s</string>
+    <string name="emergency_call_contact">Call my contact %1$s</string>
+    <string name="emergency_works_offline">Calling works without internet. Your care team will also see your answers when your phone is back online.</string>
+    <string name="emergency_done">Back to home</string>
+    <plurals name="sync_pending">
+        <item quantity="one">%d answer waiting to send</item>
+        <item quantity="other">%d answers waiting to send</item>
+    </plurals>
+    <plurals name="sync_waiting_offline">
+        <item quantity="one">No internet: %d answer will send later</item>
+        <item quantity="other">No internet: %d answers will send later</item>
+    </plurals>
+    <plurals name="sync_rejected">
+        <item quantity="one">%d answer was not accepted. Please tell your care team.</item>
+        <item quantity="other">%d answers were not accepted. Please tell your care team.</item>
+    </plurals>
+    <plurals name="home_sign_out_pending">
+        <item quantity="one">%d answer has not been sent yet and will be lost if you sign out.</item>
+        <item quantity="other">%d answers have not been sent yet and will be lost if you sign out.</item>
+    </plurals>
+</resources>
