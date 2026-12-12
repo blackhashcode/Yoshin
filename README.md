@@ -3,7 +3,6 @@
 Cardiac home-rehabilitation prototype: an Android check-in app for patients, a rule engine that
 raises alerts, and a web dashboard for clinicians. **Sample data only — never real patient data.**
 
-- Project guide: [CLAUDE.md](CLAUDE.md)
 - Requirements, data model, API contract: [docs/](docs/)
 
 ## Quick start (backend)
