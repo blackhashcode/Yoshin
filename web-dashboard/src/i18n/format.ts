@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 
-/** Locale-aware date formatting for the current UI language. */
+/** Locale-aware date and number formatting for the current UI language (Bangla uses Bangla digits). */
 export function useFormat() {
   const { i18n } = useTranslation()
   const locale = i18n.language
@@ -20,6 +20,7 @@ export function useFormat() {
         : undefined,
     shortDate: (iso: string) =>
       new Intl.DateTimeFormat(locale, { month: 'short', day: 'numeric' }).format(new Date(iso)),
+    number: (value: number) => new Intl.NumberFormat(locale).format(value),
     percent: (value: number) =>
       new Intl.NumberFormat(locale, { style: 'percent', maximumFractionDigits: 0 }).format(value),
   }

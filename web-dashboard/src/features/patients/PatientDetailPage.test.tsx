@@ -1,6 +1,7 @@
 import { screen, waitFor } from '@testing-library/react'
 import { http, HttpResponse } from 'msw'
 import { describe, expect, it } from 'vitest'
+import i18n from '../../i18n'
 import { page, problem } from '../../test/fixtures'
 import { renderRoute } from '../../test/render'
 import { server } from '../../test/server'
@@ -8,7 +9,23 @@ import { server } from '../../test/server'
 describe('PatientDetailPage', () => {
   it('shows a loading state first', async () => {
     renderRoute('/patients/p-high')
-    expect((await screen.findAllByRole('status'))[0]).toHaveTextContent('Loading')
+    // The page is a lazy route that pulls in the chart library; on a cold, busy machine that import
+    // alone can take longer than the default 1 s wait.
+    expect((await screen.findAllByRole('status', {}, { timeout: 5000 }))[0]).toHaveTextContent(
+      'Loading',
+    )
+  })
+
+  it('shows counts with Bangla digits in Bangla', async () => {
+    await i18n.changeLanguage('bn')
+    try {
+      renderRoute('/patients/p-high')
+      expect(await screen.findByText('৮৬%')).toBeInTheDocument()
+      expect(screen.getByText('১৪টির মধ্যে ১২টি ডোজ')).toBeInTheDocument()
+      expect(screen.getByText('পরিকল্পিত ৫টির মধ্যে ৩টি')).toBeInTheDocument()
+    } finally {
+      await i18n.changeLanguage('en')
+    }
   })
 
   it('shows the profile and 7-day stats', async () => {

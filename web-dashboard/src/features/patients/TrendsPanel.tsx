@@ -15,6 +15,7 @@ import type { TrendMetric } from '../../api/types'
 import { inputClass } from '../../components/Field'
 import { EmptyState, ErrorState, Loading } from '../../components/QueryStates'
 import { useFormat } from '../../i18n/format'
+import { chartColors } from '../../styles/chartColors'
 
 const METRICS: { metric: TrendMetric; series: string[]; domain?: [number, number] }[] = [
   { metric: 'PAIN', series: ['pain'], domain: [0, 10] },
@@ -24,13 +25,13 @@ const METRICS: { metric: TrendMetric; series: string[]; domain?: [number, number
   { metric: 'BLOOD_PRESSURE', series: ['systolic', 'diastolic'] },
 ]
 const PERIODS = [7, 30, 90]
-const COLORS = ['#0f766e', '#4b5563']
 
 export function TrendsPanel({ patientId }: { patientId: string }) {
   const { t } = useTranslation()
   const format = useFormat()
   const [metric, setMetric] = useState<TrendMetric>('PAIN')
   const [days, setDays] = useState(30)
+  const colors = chartColors()
   const query = useTrends(patientId, metric, days)
   const config = METRICS.find((m) => m.metric === metric) ?? METRICS[0]
   const points = (query.data?.points ?? []).map((p) => ({ at: p.at ?? '', ...p.values }))
@@ -86,18 +87,19 @@ export function TrendsPanel({ patientId }: { patientId: string }) {
           <div className="h-[260px]">
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={points} margin={{ top: 8, right: 16, bottom: 0, left: 0 }}>
-                <CartesianGrid strokeDasharray="4 4" stroke="#e5e7eb" vertical={false} />
+                <CartesianGrid strokeDasharray="4 4" stroke={colors.grid} vertical={false} />
                 <XAxis
                   dataKey="at"
                   tickFormatter={(v: string) => format.shortDate(v)}
-                  tick={{ fill: '#4b5563', fontSize: 12 }}
-                  stroke="#e5e7eb"
+                  tick={{ fill: colors.axis, fontSize: 12 }}
+                  stroke={colors.grid}
                 />
                 <YAxis
                   domain={config?.domain ?? ['auto', 'auto']}
                   allowDecimals={false}
-                  tick={{ fill: '#4b5563', fontSize: 12 }}
-                  stroke="#e5e7eb"
+                  tickFormatter={(v: number) => format.number(v)}
+                  tick={{ fill: colors.axis, fontSize: 12 }}
+                  stroke={colors.grid}
                 />
                 <Tooltip
                   labelFormatter={(v) => (typeof v === 'string' ? (format.dateTime(v) ?? v) : '')}
@@ -109,7 +111,7 @@ export function TrendsPanel({ patientId }: { patientId: string }) {
                     type="monotone"
                     dataKey={key}
                     name={t(`trends.series.${key}`)}
-                    stroke={COLORS[i % COLORS.length]}
+                    stroke={colors.series[i % colors.series.length]}
                     strokeWidth={2}
                     dot={{ r: 4 }}
                     connectNulls

@@ -17,7 +17,7 @@
     "retry": "আবার চেষ্টা করুন",
     "previous": "আগের",
     "next": "পরের",
-    "pageOf": "পৃষ্ঠা {{page}} / {{total}}",
+    "pageOf": "পৃষ্ঠা {{page, number}} / {{total, number}}",
     "all": "সব",
     "never": "কখনও না",
     "none": "—",
@@ -26,7 +26,7 @@
   "validation": {
     "required": "এই ঘরটি পূরণ করতে হবে।",
     "email": "সঠিক ইমেল ঠিকানা লিখুন।",
-    "tooLong": "সর্বোচ্চ {{max}} অক্ষর ব্যবহার করুন।"
+    "tooLong": "সর্বোচ্চ {{max, number}} অক্ষর ব্যবহার করুন।"
   },
   "risk": {
     "HIGH": "উচ্চ ঝুঁকি",
@@ -49,7 +49,7 @@
     "search": "নাম, ফোন বা আইডি দিয়ে খুঁজুন",
     "risk": "ঝুঁকি",
     "empty": "কোনো রোগী মেলেনি।",
-    "count": "{{count}} জন রোগী",
+    "count": "{{count, number}} জন রোগী",
     "col": {
       "name": "নাম",
       "risk": "ঝুঁকি",
@@ -73,19 +73,19 @@
       "lastCheckIn": "শেষ চেক-ইন",
       "checkIns": "চেক-ইন",
       "adherence": "ওষুধ সেবন",
-      "adherenceDetail": "{{due}}টির মধ্যে {{taken}}টি ডোজ",
+      "adherenceDetail": "{{due, number}}টির মধ্যে {{taken, number}}টি ডোজ",
       "noDoses": "কোনো ডোজ বাকি ছিল না",
       "exercise": "ব্যায়াম সেশন",
-      "exerciseDetail": "পরিকল্পিত {{planned}}টির মধ্যে {{done}}টি",
+      "exerciseDetail": "পরিকল্পিত {{planned, number}}টির মধ্যে {{done, number}}টি",
       "openAlerts": "খোলা সতর্কতা",
-      "openAlertsDetail": "{{high}}টি উচ্চ, {{watch}}টি নজরে"
+      "openAlertsDetail": "{{high, number}}টি উচ্চ, {{watch, number}}টি নজরে"
     }
   },
   "trends": {
     "title": "প্রবণতা",
     "metric": "পরিমাপ",
     "period": "সময়কাল",
-    "days": "{{count}} দিন",
+    "days": "{{count, number}} দিন",
     "empty": "এই সময়ে কোনো চেক-ইন নেই।",
     "scale": "০ = নেই, ১ = হালকা, ২ = তীব্র",
     "PAIN": "ব্যথা",
