@@ -5,6 +5,17 @@ raises alerts, and a web dashboard for clinicians. **Sample data only — never 
 
 - Requirements, data model, API contract: [docs/](docs/)
 
+## Team
+
+| Member | GitHub | Area |
+|---|---|---|
+| Tausif | [@blackhashcode](https://github.com/blackhashcode) | Android patient app (`mobile/`), backend |
+| Mim | [@Afsanameem0](https://github.com/Afsanameem0) | Clinician web dashboard (`web-dashboard/`), including the Stitch design |
+| Fahim | | Clinician web dashboard (`web-dashboard/`) |
+
+The backend (`backend/`) and the docs are shared by the whole team. Ownership per folder is in
+[CLAUDE.md](CLAUDE.md).
+
 ## Quick start (backend)
 
 ```
