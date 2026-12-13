@@ -12,8 +12,8 @@ spacing, and typography were taken from the Stitch screens. All existing applica
 (English, Bengali, Japanese), routes, data fetching, validation and behaviour are unchanged.
 `mobile/` and `backend/` were not touched.
 
-All checks pass except one pre-existing lazily-loaded-route test that was already failing before
-this work (details below).
+All checks pass except one pre-existing, timing-sensitive lazily-loaded-route test that was already
+failing locally before this work. It does not reproduce on the Linux CI runner (see below).
 
 ## What was applied
 
@@ -76,9 +76,11 @@ Design tokens live in `web-dashboard/src/styles/tokens.css` as Tailwind v4 `@the
 2. **`npm ci` rewrote `package-lock.json`** — npm 11 dropped legacy `libc` fields for optional
    dependencies. This was not a project change, so the lockfile was restored
    (`git checkout -- web-dashboard/package-lock.json`).
-3. **Pre-existing test failure** — `PatientDetailPage.test.tsx` → "shows a loading state first"
-   cannot find `role="status"` because the route is lazy and React Router renders nothing until the
-   module resolves. This fails identically on the baseline commit and is unrelated to styling.
+3. **Pre-existing local test failure** — `PatientDetailPage.test.tsx` → "shows a loading state
+   first" cannot find `role="status"` because the route is lazy and React Router renders nothing
+   until the module resolves. This fails identically on the baseline commit and is unrelated to
+   styling. It is timing-sensitive: the lazy import resolves within the test timeout on the GitHub
+   Actions Linux runner, where the suite passes.
 4. **Attempted fix reverted** — adding `HydrateFallback: Loading` to the lazy route made the loading
    assertion pass but left the other eight patient-detail tests stuck on the fallback, so it was
    reverted. `routes.tsx` is unchanged.
@@ -92,7 +94,7 @@ Design tokens live in `web-dashboard/src/styles/tokens.css` as Tailwind v4 `@the
 | `npm run lint` | pass |
 | `npm run typecheck` | pass |
 | `npm run build` | pass (custom tokens confirmed in output CSS) |
-| `npm test` | 37/38 pass; only the pre-existing lazy-route loading test fails |
+| `npm test` | 37/38 pass locally (Windows/OneDrive); GitHub Actions CI passes |
 
 Production build still warns that the chart chunk exceeds 500 kB; this is unchanged from baseline
 and is left for a separate code-splitting task.
