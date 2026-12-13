@@ -130,7 +130,9 @@ export function PatientListPage() {
                         <span className="text-on-surface-muted">{t('common.never')}</span>
                       )}
                     </td>
-                    <td className="px-4 py-2 text-body-md tabular-nums">{p.openAlerts ?? 0}</td>
+                    <td className="px-4 py-2 text-body-md tabular-nums">
+                      {format.number(p.openAlerts ?? 0)}
+                    </td>
                     <td className="px-4 py-2">
                       <div className="flex flex-col">
                         <span className="text-body-md text-on-surface">

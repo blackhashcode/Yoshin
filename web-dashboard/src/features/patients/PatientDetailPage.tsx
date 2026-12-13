@@ -83,7 +83,7 @@ function StatsCards({ patient }: { patient: PatientDetail }) {
       value: format.dateTime(s.lastCheckInAt) ?? t('common.never'),
       compact: true,
     },
-    { label: t('patient.stats.checkIns'), value: String(s.checkInsLast7Days ?? 0) },
+    { label: t('patient.stats.checkIns'), value: format.number(s.checkInsLast7Days ?? 0) },
     {
       label: t('patient.stats.adherence'),
       value:
@@ -97,7 +97,7 @@ function StatsCards({ patient }: { patient: PatientDetail }) {
     },
     {
       label: t('patient.stats.exercise'),
-      value: String(s.exerciseSessionsCompleted ?? 0),
+      value: format.number(s.exerciseSessionsCompleted ?? 0),
       detail: t('patient.stats.exerciseDetail', {
         done: s.exerciseSessionsCompleted ?? 0,
         planned: s.exerciseSessionsPlanned ?? 0,
@@ -105,7 +105,7 @@ function StatsCards({ patient }: { patient: PatientDetail }) {
     },
     {
       label: t('patient.stats.openAlerts'),
-      value: String((s.openAlerts?.HIGH ?? 0) + (s.openAlerts?.WATCH ?? 0)),
+      value: format.number((s.openAlerts?.HIGH ?? 0) + (s.openAlerts?.WATCH ?? 0)),
       detail: t('patient.stats.openAlertsDetail', {
         high: s.openAlerts?.HIGH ?? 0,
         watch: s.openAlerts?.WATCH ?? 0,

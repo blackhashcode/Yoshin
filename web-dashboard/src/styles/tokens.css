@@ -3,7 +3,9 @@
  * Only colours, spacing and typography are taken from Stitch; components use these tokens directly.
  */
 @theme {
-  --font-sans: 'Inter', 'Noto Sans Bengali', 'Noto Sans JP', system-ui, sans-serif;
+  /* Self-hosted variable fonts, imported in main.tsx (no requests to font CDNs). */
+  --font-sans:
+    'Inter Variable', 'Noto Sans Bengali Variable', 'Noto Sans JP Variable', system-ui, sans-serif;
 
   /* Primary */
   --color-primary: #0f766e;
@@ -28,16 +30,6 @@
   --color-on-status-watch: #92400e;
   --color-status-stable: #dcfce7;
   --color-on-status-stable: #166534;
-
-  /* Backwards-compatible aliases used by older components */
-  --color-brand-600: #0f766e;
-  --color-brand-700: #0d635c;
-  --color-risk-high: #991b1b;
-  --color-risk-high-bg: #fee2e2;
-  --color-risk-watch: #92400e;
-  --color-risk-watch-bg: #fef3c7;
-  --color-risk-stable: #166534;
-  --color-risk-stable-bg: #dcfce7;
 
   /* Type scale */
   --text-headline-md: 24px;
@@ -79,4 +71,15 @@
   --text-label-sm--line-height: 16px;
   --text-label-sm--letter-spacing: 0.1px;
   --text-label-sm--font-weight: 500;
+}
+
+/*
+ * Chart colours. Recharts needs real colour values, so src/styles/chartColors.ts reads these at
+ * runtime; `static` makes Tailwind output them even though no utility class uses them.
+ */
+@theme static {
+  --color-chart-1: var(--color-primary);
+  --color-chart-2: var(--color-on-surface-muted);
+  --color-chart-grid: var(--color-outline-subtle);
+  --color-chart-axis: var(--color-on-surface-muted);
 }

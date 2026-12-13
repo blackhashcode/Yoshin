@@ -17,7 +17,7 @@
     "retry": "再試行",
     "previous": "前へ",
     "next": "次へ",
-    "pageOf": "{{page}} / {{total}} ページ",
+    "pageOf": "{{page, number}} / {{total, number}} ページ",
     "all": "すべて",
     "never": "なし",
     "none": "—",
@@ -26,7 +26,7 @@
   "validation": {
     "required": "入力してください。",
     "email": "正しいメールアドレスを入力してください。",
-    "tooLong": "{{max}} 文字以内で入力してください。"
+    "tooLong": "{{max, number}} 文字以内で入力してください。"
   },
   "risk": {
     "HIGH": "高リスク",
@@ -49,7 +49,7 @@
     "search": "氏名・電話番号・IDで検索",
     "risk": "リスク",
     "empty": "該当する患者はいません。",
-    "count": "{{count}} 名",
+    "count": "{{count, number}} 名",
     "col": {
       "name": "氏名",
       "risk": "リスク",
@@ -73,19 +73,19 @@
       "lastCheckIn": "最終チェックイン",
       "checkIns": "チェックイン",
       "adherence": "服薬遵守",
-      "adherenceDetail": "{{due}} 回中 {{taken}} 回服用",
+      "adherenceDetail": "{{due, number}} 回中 {{taken, number}} 回服用",
       "noDoses": "予定された服薬なし",
       "exercise": "運動セッション",
-      "exerciseDetail": "予定 {{planned}} 回中 {{done}} 回",
+      "exerciseDetail": "予定 {{planned, number}} 回中 {{done, number}} 回",
       "openAlerts": "未対応アラート",
-      "openAlertsDetail": "高 {{high}} 件、要観察 {{watch}} 件"
+      "openAlertsDetail": "高 {{high, number}} 件、要観察 {{watch, number}} 件"
     }
   },
   "trends": {
     "title": "推移",
     "metric": "項目",
     "period": "期間",
-    "days": "{{count}} 日間",
+    "days": "{{count, number}} 日間",
     "empty": "この期間のチェックインはありません。",
     "scale": "0 = なし、1 = 軽度、2 = 重度",
     "PAIN": "痛み",
