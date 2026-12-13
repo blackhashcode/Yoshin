@@ -21,8 +21,8 @@ const KNOWN_KEYS = [
 ]
 
 const SEVERITY_STYLE: Record<AlertSeverity, string> = {
-  HIGH: 'bg-risk-high-bg text-risk-high',
-  WATCH: 'bg-risk-watch-bg text-risk-watch',
+  HIGH: 'bg-status-high text-on-status-high',
+  WATCH: 'bg-status-watch text-on-status-watch',
 }
 
 export function AlertsPage() {
@@ -37,46 +37,48 @@ export function AlertsPage() {
   const alerts = query.data?.content ?? []
 
   return (
-    <section>
-      <div className="mb-4 flex flex-wrap items-end gap-3">
-        <h1 className="mr-auto text-2xl font-semibold">{t('alerts.title')}</h1>
-        <label className="flex flex-col text-sm">
-          <span className="font-medium text-slate-700">{t('alerts.status')}</span>
-          <select
-            className={inputClass}
-            value={status ?? 'ALL'}
-            onChange={(e) => {
-              update({
-                status: e.target.value === 'OPEN' ? undefined : e.target.value,
-                page: undefined,
-              })
-            }}
-          >
-            {STATUSES.map((s) => (
-              <option key={s} value={s}>
-                {t(`alerts.statusValue.${s}`)}
-              </option>
-            ))}
-            <option value="ALL">{t('common.all')}</option>
-          </select>
-        </label>
-        <label className="flex flex-col text-sm">
-          <span className="font-medium text-slate-700">{t('alerts.severity')}</span>
-          <select
-            className={inputClass}
-            value={severity ?? ''}
-            onChange={(e) => {
-              update({ severity: e.target.value || undefined, page: undefined })
-            }}
-          >
-            <option value="">{t('common.all')}</option>
-            {SEVERITIES.map((s) => (
-              <option key={s} value={s}>
-                {t(`alerts.severityValue.${s}`)}
-              </option>
-            ))}
-          </select>
-        </label>
+    <section className="flex flex-col gap-6">
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <h1 className="mr-auto text-headline-md text-on-surface">{t('alerts.title')}</h1>
+        <div className="flex flex-wrap items-end gap-4">
+          <label className="flex flex-col gap-1">
+            <span className="text-label-sm text-on-surface-muted">{t('alerts.status')}</span>
+            <select
+              className={inputClass}
+              value={status ?? 'ALL'}
+              onChange={(e) => {
+                update({
+                  status: e.target.value === 'OPEN' ? undefined : e.target.value,
+                  page: undefined,
+                })
+              }}
+            >
+              {STATUSES.map((s) => (
+                <option key={s} value={s}>
+                  {t(`alerts.statusValue.${s}`)}
+                </option>
+              ))}
+              <option value="ALL">{t('common.all')}</option>
+            </select>
+          </label>
+          <label className="flex flex-col gap-1">
+            <span className="text-label-sm text-on-surface-muted">{t('alerts.severity')}</span>
+            <select
+              className={inputClass}
+              value={severity ?? ''}
+              onChange={(e) => {
+                update({ severity: e.target.value || undefined, page: undefined })
+              }}
+            >
+              <option value="">{t('common.all')}</option>
+              {SEVERITIES.map((s) => (
+                <option key={s} value={s}>
+                  {t(`alerts.severityValue.${s}`)}
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
       </div>
 
       {query.isPending ? (
@@ -87,19 +89,31 @@ export function AlertsPage() {
         <EmptyState message={t('alerts.empty')} />
       ) : (
         <>
-          <div className="overflow-x-auto rounded-lg border bg-white">
-            <table className="w-full text-left text-sm">
-              <thead className="border-b bg-slate-50 text-slate-600">
+          <div className="overflow-x-auto rounded-lg border border-outline-subtle bg-surface">
+            <table className="w-full min-w-[860px] border-collapse text-left">
+              <thead className="border-b border-outline-subtle bg-table-header text-on-surface-muted">
                 <tr>
-                  <th className="px-4 py-2 font-medium">{t('alerts.col.patient')}</th>
-                  <th className="px-4 py-2 font-medium">{t('alerts.col.alert')}</th>
-                  <th className="px-4 py-2 font-medium">{t('alerts.col.severity')}</th>
-                  <th className="px-4 py-2 font-medium">{t('alerts.col.status')}</th>
-                  <th className="px-4 py-2 font-medium">{t('alerts.col.raised')}</th>
-                  <th className="px-4 py-2 font-medium">{t('alerts.col.actions')}</th>
+                  <th scope="col" className="px-4 py-2 text-label-md">
+                    {t('alerts.col.patient')}
+                  </th>
+                  <th scope="col" className="px-4 py-2 text-label-md">
+                    {t('alerts.col.alert')}
+                  </th>
+                  <th scope="col" className="px-4 py-2 text-label-md">
+                    {t('alerts.col.severity')}
+                  </th>
+                  <th scope="col" className="px-4 py-2 text-label-md">
+                    {t('alerts.col.status')}
+                  </th>
+                  <th scope="col" className="px-4 py-2 text-label-md">
+                    {t('alerts.col.raised')}
+                  </th>
+                  <th scope="col" className="px-4 py-2 text-label-md">
+                    {t('alerts.col.actions')}
+                  </th>
                 </tr>
               </thead>
-              <tbody>
+              <tbody className="divide-y divide-outline-subtle">
                 {alerts.map((item) => (
                   <AlertRow key={item.alert?.id} item={item} />
                 ))}
@@ -137,19 +151,19 @@ function AlertRow({ item }: { item: ClinicianAlert }) {
   }
 
   return (
-    <tr className="border-b align-top last:border-0">
-      <td className="px-4 py-2">
+    <tr className="align-top transition-colors hover:bg-surface-hover">
+      <td className="whitespace-nowrap px-4 py-2">
         <Link
           to={`/patients/${alert.patientId ?? ''}`}
-          className="font-medium text-brand-700 hover:underline"
+          className="text-label-lg text-primary hover:underline"
         >
           {item.patientName}
         </Link>
       </td>
       <td className="px-4 py-2">
-        {label}
+        <span className="text-body-md text-on-surface">{label}</span>
         {alert.resolutionNote && (
-          <div className="text-xs text-slate-500">{alert.resolutionNote}</div>
+          <div className="text-label-sm text-on-surface-muted">{alert.resolutionNote}</div>
         )}
       </td>
       <td className="px-4 py-2">
@@ -159,15 +173,25 @@ function AlertRow({ item }: { item: ClinicianAlert }) {
           </Pill>
         )}
       </td>
-      <td className="px-4 py-2">{alert.status && t(`alerts.statusValue.${alert.status}`)}</td>
-      <td className="px-4 py-2">{format.dateTime(alert.createdAt)}</td>
+      <td className="px-4 py-2">
+        <span
+          className={`text-body-md ${
+            alert.status === 'OPEN' ? 'text-on-surface' : 'text-on-surface-muted'
+          }`}
+        >
+          {alert.status && t(`alerts.statusValue.${alert.status}`)}
+        </span>
+      </td>
+      <td className="whitespace-nowrap px-4 py-2 text-body-md text-on-surface-muted tabular-nums">
+        {format.dateTime(alert.createdAt)}
+      </td>
       <td className="px-4 py-2">
         {resolving ? (
-          <div className="flex flex-col gap-2">
-            <label className="flex flex-col text-xs">
-              <span className="text-slate-600">{t('alerts.note')}</span>
+          <div className="flex max-w-[240px] flex-col gap-1">
+            <label className="flex flex-col gap-1">
+              <span className="text-label-sm text-on-surface-muted">{t('alerts.note')}</span>
               <input
-                className={inputClass}
+                className="rounded-md border border-outline bg-surface px-2 py-1 text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
                 maxLength={1000}
                 value={note}
                 onChange={(e) => {
@@ -175,7 +199,7 @@ function AlertRow({ item }: { item: ClinicianAlert }) {
                 }}
               />
             </label>
-            <div className="flex gap-2">
+            <div className="flex items-center gap-2">
               <button
                 type="button"
                 className={secondaryButtonClass}
@@ -188,7 +212,7 @@ function AlertRow({ item }: { item: ClinicianAlert }) {
               </button>
               <button
                 type="button"
-                className="text-sm text-slate-600 hover:underline"
+                className="text-label-md text-primary hover:underline"
                 onClick={() => {
                   setResolving(false)
                 }}
@@ -198,7 +222,7 @@ function AlertRow({ item }: { item: ClinicianAlert }) {
             </div>
           </div>
         ) : (
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap items-center gap-1">
             {alert.status === 'OPEN' && (
               <button
                 type="button"
@@ -226,7 +250,7 @@ function AlertRow({ item }: { item: ClinicianAlert }) {
           </div>
         )}
         {updateAlert.isError && (
-          <p role="alert" className="mt-1 text-xs text-red-700">
+          <p role="alert" className="mt-1 text-label-sm text-on-status-high">
             {t('alerts.failed', { message: updateAlert.error.message })}
           </p>
         )}

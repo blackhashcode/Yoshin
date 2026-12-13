@@ -41,38 +41,40 @@ export function PatientListPage() {
   const patients = query.data?.content ?? []
 
   return (
-    <section>
-      <div className="mb-4 flex flex-wrap items-end gap-3">
-        <h1 className="mr-auto text-2xl font-semibold">{t('patients.title')}</h1>
-        <label className="flex flex-col text-sm">
-          <span className="sr-only">{t('patients.search')}</span>
-          <input
-            type="search"
-            className={inputClass}
-            placeholder={t('patients.search')}
-            value={search}
-            onChange={(e) => {
-              setSearch(e.target.value)
-            }}
-          />
-        </label>
-        <label className="flex flex-col text-sm">
-          <span className="font-medium text-slate-700">{t('patients.risk')}</span>
-          <select
-            className={inputClass}
-            value={risk ?? ''}
-            onChange={(e) => {
-              update({ risk: e.target.value || undefined, page: undefined })
-            }}
-          >
-            <option value="">{t('common.all')}</option>
-            {RISKS.map((r) => (
-              <option key={r} value={r}>
-                {t(`risk.${r}`)}
-              </option>
-            ))}
-          </select>
-        </label>
+    <section className="flex flex-col gap-6">
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <h1 className="mr-auto text-headline-md text-on-surface">{t('patients.title')}</h1>
+        <div className="flex flex-wrap items-end gap-4">
+          <label className="flex min-w-[260px] flex-col gap-1">
+            <span className="text-label-sm text-on-surface-muted">{t('patients.searchLabel')}</span>
+            <input
+              type="search"
+              className={inputClass}
+              placeholder={t('patients.search')}
+              value={search}
+              onChange={(e) => {
+                setSearch(e.target.value)
+              }}
+            />
+          </label>
+          <label className="flex flex-col gap-1">
+            <span className="text-label-sm text-on-surface-muted">{t('patients.risk')}</span>
+            <select
+              className={inputClass}
+              value={risk ?? ''}
+              onChange={(e) => {
+                update({ risk: e.target.value || undefined, page: undefined })
+              }}
+            >
+              <option value="">{t('common.all')}</option>
+              {RISKS.map((r) => (
+                <option key={r} value={r}>
+                  {t(`risk.${r}`)}
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
       </div>
 
       {query.isPending ? (
@@ -83,51 +85,80 @@ export function PatientListPage() {
         <EmptyState message={t('patients.empty')} />
       ) : (
         <>
-          <div className="overflow-x-auto rounded-lg border bg-white">
-            <table className="w-full text-left text-sm">
-              <thead className="border-b bg-slate-50 text-slate-600">
+          <div className="overflow-x-auto rounded-lg border border-outline-subtle bg-surface">
+            <table className="w-full min-w-[760px] border-collapse text-left">
+              <thead className="border-b border-outline-subtle bg-table-header text-on-surface-muted">
                 <tr>
-                  <th className="px-4 py-2 font-medium">{t('patients.col.name')}</th>
-                  <th className="px-4 py-2 font-medium">{t('patients.col.risk')}</th>
-                  <th className="px-4 py-2 font-medium">{t('patients.col.lastCheckIn')}</th>
-                  <th className="px-4 py-2 font-medium">{t('patients.col.openAlerts')}</th>
-                  <th className="px-4 py-2 font-medium">{t('patients.col.surgery')}</th>
+                  <th scope="col" className="px-4 py-2 text-label-md">
+                    {t('patients.col.name')}
+                  </th>
+                  <th scope="col" className="px-4 py-2 text-label-md">
+                    {t('patients.col.risk')}
+                  </th>
+                  <th scope="col" className="px-4 py-2 text-label-md">
+                    {t('patients.col.lastCheckIn')}
+                  </th>
+                  <th scope="col" className="px-4 py-2 text-label-md">
+                    {t('patients.col.openAlerts')}
+                  </th>
+                  <th scope="col" className="px-4 py-2 text-label-md">
+                    {t('patients.col.surgery')}
+                  </th>
                 </tr>
               </thead>
-              <tbody>
+              <tbody className="divide-y divide-outline-subtle">
                 {patients.map((p) => (
-                  <tr key={p.id} className="border-b last:border-0 hover:bg-slate-50">
+                  <tr key={p.id} className="transition-colors hover:bg-surface-hover">
                     <td className="px-4 py-2">
-                      <Link
-                        to={`/patients/${p.id ?? ''}`}
-                        className="font-medium text-brand-700 hover:underline"
-                      >
-                        {p.displayName}
-                      </Link>
-                      <div className="text-xs text-slate-500">{p.phone}</div>
+                      <div className="flex flex-col">
+                        <Link
+                          to={`/patients/${p.id ?? ''}`}
+                          className="w-fit text-label-lg text-primary hover:underline"
+                        >
+                          {p.displayName}
+                        </Link>
+                        <span className="text-label-sm text-on-surface-muted tabular-nums">
+                          {p.phone}
+                        </span>
+                      </div>
                     </td>
                     <td className="px-4 py-2">
                       <RiskPill risk={p.riskLevel} />
                     </td>
-                    <td className="px-4 py-2">
-                      {format.dateTime(p.lastCheckInAt) ?? t('common.never')}
-                    </td>
-                    <td className="px-4 py-2">{p.openAlerts ?? 0}</td>
-                    <td className="px-4 py-2">
-                      {p.surgeryType ?? t('common.none')}
-                      {p.surgeryDate && (
-                        <div className="text-xs text-slate-500">{format.date(p.surgeryDate)}</div>
+                    <td className="px-4 py-2 text-body-md tabular-nums">
+                      {format.dateTime(p.lastCheckInAt) ?? (
+                        <span className="text-on-surface-muted">{t('common.never')}</span>
                       )}
+                    </td>
+                    <td className="px-4 py-2 text-body-md tabular-nums">{p.openAlerts ?? 0}</td>
+                    <td className="px-4 py-2">
+                      <div className="flex flex-col">
+                        <span className="text-body-md text-on-surface">
+                          {p.surgeryType ?? t('common.none')}
+                        </span>
+                        {p.surgeryDate && (
+                          <span className="text-label-sm text-on-surface-muted tabular-nums">
+                            {format.date(p.surgeryDate)}
+                          </span>
+                        )}
+                      </div>
                     </td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
-          <p className="mt-2 text-sm text-slate-500">
-            {t('patients.count', { count: query.data.totalElements ?? patients.length })}
-          </p>
-          <Pagination page={page} totalPages={query.data.totalPages ?? 1} onChange={setPage} />
+          <div className="flex flex-col gap-2">
+            <p className="text-label-sm text-on-surface-muted tabular-nums">
+              {t('patients.count', { count: query.data.totalElements ?? patients.length })}
+            </p>
+            <Pagination
+              page={page}
+              totalPages={query.data.totalPages ?? 1}
+              onChange={setPage}
+              className=""
+            />
+          </div>
         </>
       )}
     </section>

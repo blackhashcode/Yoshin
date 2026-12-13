@@ -36,12 +36,12 @@ export function NotesPanel({ patientId }: { patientId: string }) {
   }
 
   return (
-    <section className="rounded-lg border bg-white p-4">
-      <h2 className="mb-3 text-lg font-semibold">{t('notes.title')}</h2>
+    <section className="flex flex-col gap-4 rounded-lg border border-outline-subtle bg-surface p-6">
+      <h2 className="text-title-lg text-on-surface">{t('notes.title')}</h2>
       <form
         noValidate
         onSubmit={(e) => void handleSubmit(onSubmit)(e)}
-        className="mb-4 flex flex-col gap-2"
+        className="flex flex-col gap-3"
       >
         <Field
           label={t('notes.label')}
@@ -63,17 +63,24 @@ export function NotesPanel({ patientId }: { patientId: string }) {
         <EmptyState message={t('notes.empty')} />
       ) : (
         <>
-          <ul className="flex flex-col gap-3">
-            {notes.map((n) => (
-              <li key={n.id} className="border-l-4 border-brand-600 pl-3">
-                <p className="whitespace-pre-wrap">{n.body}</p>
-                <p className="text-xs text-slate-500">
-                  {t('notes.by', { name: n.clinicianName, date: format.dateTime(n.createdAt) })}
-                </p>
-              </li>
-            ))}
-          </ul>
-          <Pagination page={page} totalPages={query.data.totalPages ?? 1} onChange={setPage} />
+          <div className="flex flex-col gap-4 border-t border-outline-subtle pt-4">
+            <ul className="flex flex-col gap-4">
+              {notes.map((n) => (
+                <li key={n.id} className="flex flex-col gap-1 border-l-2 border-primary pl-4">
+                  <p className="whitespace-pre-wrap text-body-md text-on-surface">{n.body}</p>
+                  <p className="text-label-sm text-on-surface-muted tabular-nums">
+                    {t('notes.by', { name: n.clinicianName, date: format.dateTime(n.createdAt) })}
+                  </p>
+                </li>
+              ))}
+            </ul>
+            <Pagination
+              page={page}
+              totalPages={query.data.totalPages ?? 1}
+              onChange={setPage}
+              className="border-t border-outline-subtle pt-4"
+            />
+          </div>
         </>
       )}
     </section>

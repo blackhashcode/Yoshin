@@ -45,6 +45,7 @@
   },
   "patients": {
     "title": "My patients",
+    "searchLabel": "Search",
     "search": "Search name, phone or ID",
     "risk": "Risk",
     "empty": "No patients match.",

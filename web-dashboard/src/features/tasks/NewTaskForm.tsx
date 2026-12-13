@@ -30,12 +30,12 @@ export function NewTaskForm({ patientId }: { patientId: string }) {
   }
 
   return (
-    <section className="rounded-lg border bg-white p-4">
-      <h2 className="mb-3 text-lg font-semibold">{t('tasks.new')}</h2>
+    <section className="flex flex-col gap-4 rounded-lg border border-outline-subtle bg-surface p-6">
+      <h2 className="text-title-lg text-on-surface">{t('tasks.new')}</h2>
       <form
         noValidate
         onSubmit={(e) => void handleSubmit(onSubmit)(e)}
-        className="flex flex-col gap-3"
+        className="flex flex-col gap-4"
       >
         <Field
           label={t('tasks.taskTitle')}
@@ -51,7 +51,7 @@ export function NewTaskForm({ patientId }: { patientId: string }) {
         </Field>
         {createTask.isError && <ErrorState error={createTask.error} />}
         {createTask.isSuccess && (
-          <p role="status" className="text-sm text-green-700">
+          <p role="status" className="text-label-md text-on-status-stable">
             {t('tasks.created')}
           </p>
         )}

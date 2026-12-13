@@ -45,6 +45,7 @@
   },
   "patients": {
     "title": "担当患者",
+    "searchLabel": "検索",
     "search": "氏名・電話番号・IDで検索",
     "risk": "リスク",
     "empty": "該当する患者はいません。",
