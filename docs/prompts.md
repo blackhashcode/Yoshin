@@ -75,7 +75,7 @@ with a checklist (tests added, docs updated, Swagger updated). Do not add any AI
 anywhere. Also write docs/ci-cd.md explaining the pipelines and how to run the same checks locally.
 ```
 
-## Prompt 7 — Web dashboard scaffold (Fahim & Member 3)
+## Prompt 7 — Web dashboard scaffold (Fahim & Mim)
 ```
 Read CLAUDE.md, web-dashboard/CLAUDE.md and docs/. Scaffold web-dashboard/ with Vite + React +
 TypeScript (strict), Tailwind, React Router, TanStack Query, React Hook Form + Zod, Recharts,
