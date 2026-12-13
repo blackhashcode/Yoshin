@@ -16,8 +16,8 @@ when the contract changes.
 
 | Folder | Owner | Stack |
 |---|---|---|
-| `mobile/` | Tausif | Kotlin, Jetpack Compose, Room, WorkManager, Retrofit |
-| `web-dashboard/` | Fahim, Mim | React, Vite, TypeScript, Tailwind, TanStack Query, Recharts |
+| `mobile/` | Tausif, Fahim (UI) | Kotlin, Jetpack Compose, Room, WorkManager, Retrofit |
+| `web-dashboard/` | Mim | React, Vite, TypeScript, Tailwind, TanStack Query, Recharts |
 | `backend/` | Shared | Java 21, Spring Boot (latest stable), Spring Security (JWT), Spring Data JPA, Flyway, PostgreSQL |
 | `docs/` | Everyone | Markdown |
 
