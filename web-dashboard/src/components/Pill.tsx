@@ -2,9 +2,9 @@ import { useTranslation } from 'react-i18next'
 import type { RiskLevel } from '../api/types'
 
 const RISK_STYLE: Record<RiskLevel, string> = {
-  HIGH: 'bg-risk-high-bg text-risk-high',
-  WATCH: 'bg-risk-watch-bg text-risk-watch',
-  STABLE: 'bg-risk-stable-bg text-risk-stable',
+  HIGH: 'bg-status-high text-on-status-high',
+  WATCH: 'bg-status-watch text-on-status-watch',
+  STABLE: 'bg-status-stable text-on-status-stable',
 }
 
 interface PillProps {
@@ -15,7 +15,7 @@ interface PillProps {
 export function Pill({ className, children }: PillProps) {
   return (
     <span
-      className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ${className}`}
+      className={`inline-flex items-center whitespace-nowrap rounded-full px-2 py-0.5 text-label-sm ${className}`}
     >
       {children}
     </span>

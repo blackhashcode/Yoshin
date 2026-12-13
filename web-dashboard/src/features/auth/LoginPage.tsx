@@ -63,51 +63,56 @@ export function LoginPage() {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center px-4">
+    <main className="flex min-h-screen items-center justify-center bg-surface-muted p-6">
       <form
         noValidate
         onSubmit={(e) => void handleSubmit(onSubmit)(e)}
-        className="flex w-full max-w-sm flex-col gap-4 rounded-lg border bg-white p-6 shadow-sm"
+        className="flex w-full max-w-[380px] flex-col gap-6 rounded-lg border border-outline-subtle bg-surface p-8"
       >
-        <div>
-          <p className="text-sm text-slate-500">
+        <div className="flex flex-col gap-1">
+          <p className="text-body-md text-on-surface-muted">
             {t('app.name')} · {t('app.tagline')}
           </p>
-          <h1 className="text-xl font-semibold">{t('login.title')}</h1>
+          <h1 className="text-headline-md text-on-surface">{t('login.title')}</h1>
         </div>
-        <Field label={t('login.email')} error={errors.email?.message && t(errors.email.message)}>
-          {(p) => (
-            <input
-              {...p}
-              {...register('email')}
-              type="email"
-              autoComplete="username"
-              className={inputClass}
-            />
+        <div className="flex flex-col gap-4">
+          <Field label={t('login.email')} error={errors.email?.message && t(errors.email.message)}>
+            {(p) => (
+              <input
+                {...p}
+                {...register('email')}
+                type="email"
+                autoComplete="username"
+                className={inputClass}
+              />
+            )}
+          </Field>
+          <Field
+            label={t('login.password')}
+            error={errors.password?.message && t(errors.password.message)}
+          >
+            {(p) => (
+              <input
+                {...p}
+                {...register('password')}
+                type="password"
+                autoComplete="current-password"
+                className={inputClass}
+              />
+            )}
+          </Field>
+          {formError && (
+            <div
+              role="alert"
+              className="rounded-md bg-status-high px-4 py-2 text-body-md text-on-status-high"
+            >
+              {formError}
+            </div>
           )}
-        </Field>
-        <Field
-          label={t('login.password')}
-          error={errors.password?.message && t(errors.password.message)}
-        >
-          {(p) => (
-            <input
-              {...p}
-              {...register('password')}
-              type="password"
-              autoComplete="current-password"
-              className={inputClass}
-            />
-          )}
-        </Field>
-        {formError && (
-          <p role="alert" className="text-sm text-red-700">
-            {formError}
-          </p>
-        )}
-        <button type="submit" disabled={isSubmitting} className={buttonClass}>
-          {isSubmitting ? t('login.submitting') : t('login.submit')}
-        </button>
+          <button type="submit" disabled={isSubmitting} className={`${buttonClass} w-full`}>
+            {isSubmitting ? t('login.submitting') : t('login.submit')}
+          </button>
+        </div>
       </form>
     </main>
   )

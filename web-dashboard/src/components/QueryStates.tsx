@@ -4,7 +4,7 @@ import { ApiError } from '../api/client'
 export function Loading() {
   const { t } = useTranslation()
   return (
-    <p role="status" className="py-8 text-center text-slate-500">
+    <p role="status" className="py-8 text-center text-body-md text-on-surface-muted">
       {t('common.loading')}
     </p>
   )
@@ -22,10 +22,13 @@ export function ErrorState({ error, onRetry, messages }: ErrorStateProps) {
   const status = error instanceof ApiError ? error.status : undefined
   const message = (status !== undefined ? messages?.[status] : undefined) ?? t('common.error')
   return (
-    <div role="alert" className="rounded-md border border-red-200 bg-red-50 p-4 text-red-800">
+    <div
+      role="alert"
+      className="flex flex-col items-start gap-2 rounded-md bg-status-high px-4 py-2 text-body-md text-on-status-high"
+    >
       <p>{message}</p>
       {onRetry && (
-        <button type="button" onClick={onRetry} className="mt-2 font-medium underline">
+        <button type="button" onClick={onRetry} className="font-medium underline">
           {t('common.retry')}
         </button>
       )}
@@ -34,5 +37,5 @@ export function ErrorState({ error, onRetry, messages }: ErrorStateProps) {
 }
 
 export function EmptyState({ message }: { message: string }) {
-  return <p className="py-8 text-center text-slate-500">{message}</p>
+  return <p className="py-8 text-center text-body-md text-on-surface-muted">{message}</p>
 }

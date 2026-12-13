@@ -16,7 +16,7 @@ export function Field({ label, error, children }: FieldProps) {
   const errorId = `${id}-error`
   return (
     <div className="flex flex-col gap-1">
-      <label htmlFor={id} className="text-sm font-medium text-slate-700">
+      <label htmlFor={id} className="text-label-md text-on-surface-muted">
         {label}
       </label>
       {children({
@@ -25,7 +25,7 @@ export function Field({ label, error, children }: FieldProps) {
         'aria-describedby': error ? errorId : undefined,
       })}
       {error && (
-        <p id={errorId} className="text-sm text-red-700">
+        <p id={errorId} className="text-body-md text-on-status-high">
           {error}
         </p>
       )}
@@ -34,8 +34,8 @@ export function Field({ label, error, children }: FieldProps) {
 }
 
 export const inputClass =
-  'rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-brand-600 focus:outline-none focus:ring-1 focus:ring-brand-600'
+  'rounded-md border border-outline bg-surface px-4 py-2 text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 aria-[invalid=true]:border-on-status-high aria-[invalid=true]:ring-status-high'
 export const buttonClass =
-  'rounded-md bg-brand-600 px-4 py-2 text-sm font-medium text-white hover:bg-brand-700 disabled:opacity-50'
+  'inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-label-lg text-on-primary transition-colors hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60'
 export const secondaryButtonClass =
-  'rounded-md border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium hover:bg-slate-50 disabled:opacity-50'
+  'inline-flex items-center justify-center rounded-md border border-outline bg-surface px-2 py-1 text-label-md text-on-surface transition-colors hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60'

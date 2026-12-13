@@ -15,8 +15,8 @@ export function PatientDetailPage() {
   const query = usePatient(patientId)
 
   return (
-    <section className="flex flex-col gap-4">
-      <Link to="/patients" className="text-sm text-brand-700 hover:underline">
+    <section className="flex flex-col gap-6">
+      <Link to="/patients" className="inline-flex w-fit text-label-lg text-primary hover:underline">
         ← {t('patient.back')}
       </Link>
       {query.isPending ? (
@@ -32,7 +32,7 @@ export function PatientDetailPage() {
           <PatientHeader patient={query.data} />
           <StatsCards patient={query.data} />
           <TrendsPanel patientId={patientId} />
-          <div className="grid gap-4 lg:grid-cols-2">
+          <div className="grid items-start gap-6 lg:grid-cols-2">
             <NotesPanel patientId={patientId} />
             <NewTaskForm patientId={patientId} />
           </div>
@@ -54,20 +54,22 @@ function PatientHeader({ patient }: { patient: PatientDetail }) {
     [t('patient.emergencyPhone'), patient.emergencyPhone],
   ]
   return (
-    <div className="rounded-lg border bg-white p-4">
-      <div className="flex items-center gap-3">
-        <h1 className="text-2xl font-semibold">{patient.displayName}</h1>
+    <section className="flex flex-col gap-6 rounded-lg border border-outline-subtle bg-surface p-6">
+      <div className="flex flex-wrap items-center gap-4">
+        <h1 className="text-headline-md text-on-surface">{patient.displayName}</h1>
         <RiskPill risk={patient.riskLevel} />
       </div>
-      <dl className="mt-3 grid grid-cols-2 gap-x-6 gap-y-2 text-sm md:grid-cols-3">
+      <dl className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         {facts.map(([label, value]) => (
-          <div key={label}>
-            <dt className="text-slate-500">{label}</dt>
-            <dd>{value ?? t('common.none')}</dd>
+          <div key={label} className="flex flex-col gap-1">
+            <dt className="text-label-sm text-on-surface-muted">{label}</dt>
+            <dd className="text-body-md text-on-surface tabular-nums">
+              {value ?? t('common.none')}
+            </dd>
           </div>
         ))}
       </dl>
-    </div>
+    </section>
   )
 }
 
@@ -75,10 +77,11 @@ function StatsCards({ patient }: { patient: PatientDetail }) {
   const { t } = useTranslation()
   const format = useFormat()
   const s = patient.stats ?? {}
-  const cards: { label: string; value: string; detail?: string }[] = [
+  const cards: { label: string; value: string; detail?: string; compact?: boolean }[] = [
     {
       label: t('patient.stats.lastCheckIn'),
       value: format.dateTime(s.lastCheckInAt) ?? t('common.never'),
+      compact: true,
     },
     { label: t('patient.stats.checkIns'), value: String(s.checkInsLast7Days ?? 0) },
     {
@@ -110,14 +113,25 @@ function StatsCards({ patient }: { patient: PatientDetail }) {
     },
   ]
   return (
-    <section aria-label={t('patient.stats.title')}>
-      <h2 className="mb-2 text-sm font-medium text-slate-600">{t('patient.stats.title')}</h2>
-      <div className="grid grid-cols-2 gap-3 md:grid-cols-5">
+    <section aria-label={t('patient.stats.title')} className="flex flex-col gap-2">
+      <h2 className="text-label-md text-on-surface-muted">{t('patient.stats.title')}</h2>
+      <div className="grid grid-cols-1 items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-5">
         {cards.map((c) => (
-          <div key={c.label} className="rounded-lg border bg-white p-3">
-            <p className="text-xs text-slate-500">{c.label}</p>
-            <p className="text-lg font-semibold">{c.value}</p>
-            {c.detail && <p className="text-xs text-slate-500">{c.detail}</p>}
+          <div
+            key={c.label}
+            className="flex h-full flex-col gap-1 rounded-lg border border-outline-subtle bg-surface p-4"
+          >
+            <span className="text-label-sm text-on-surface-muted">{c.label}</span>
+            <span
+              className={`text-on-surface tabular-nums ${
+                c.compact ? 'text-title-md' : 'text-headline-md'
+              }`}
+            >
+              {c.value}
+            </span>
+            {c.detail && (
+              <span className="text-label-sm text-on-surface-muted tabular-nums">{c.detail}</span>
+            )}
           </div>
         ))}
       </div>
