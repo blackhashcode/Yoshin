@@ -1,6 +1,4 @@
 # Secrets & local config
-.env
-.env.*
 !.env.example
 backend/src/main/resources/application-local.yml
 mobile/local.properties
@@ -10,7 +8,6 @@ mobile/local.properties
 .DS_Store
 Thumbs.db
 .idea/
-.vscode/
 *.iml
 
 # Java / Gradle
@@ -33,3 +30,5 @@ web-dashboard/node_modules/
 web-dashboard/dist/
 web-dashboard/coverage/
 web-dashboard/.vite/
+config.bat
+node_modules
